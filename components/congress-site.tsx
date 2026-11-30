@@ -298,6 +298,34 @@ export default function CongressSite() {
             </div>
           </div>
         </section>
+        <section className="congress-highlights" id="congress-highlights" aria-label="Congress highlights and countdown">
+        <div
+          className="container congress-statistics"
+          aria-label="Congress at a glance"
+        >
+          {congressStatistics.map((stat, index) => (
+            <div key={stat.label}>
+              <ContentIcon icon={statisticIcons[index]} className="statistic-icon" />
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+        <div className="congress-band">
+          <div className="container congress-band-inner">
+            <p>
+              The world comes together
+              <br />{" "}
+              <strong>in New Delhi.</strong>
+            </p>
+            <Countdown />
+            <a href="#venue" className="band-link">
+              Plan your congress visit
+              <MoveUpRight size={19} />
+            </a>
+          </div>
+        </div>
+        </section>
         <section className="experience-section" aria-labelledby="experience-title"><div className="container"><h2 id="experience-title">Your congress. Your experience.</h2>            <div className="fee-categories" tabIndex={0} role="region" aria-label="Congress experiences">
               {feeCategories.map((category) => (
                 <div key={category.title}>
@@ -325,32 +353,6 @@ export default function CongressSite() {
 
             <p className="fee-image-note">Photographs from past COSCON events. Arrangements for WCAM 2027 may differ.</p>
 </div></section>
-        <div
-          className="container congress-statistics"
-          aria-label="Congress at a glance"
-        >
-          {congressStatistics.map((stat, index) => (
-            <div key={stat.label}>
-              <ContentIcon icon={statisticIcons[index]} className="statistic-icon" />
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </div>
-          ))}
-        </div>
-        <div className="congress-band">
-          <div className="container congress-band-inner">
-            <p>
-              The world comes together
-              <br />
-              <strong>in New Delhi.</strong>
-            </p>
-            <Countdown />
-            <a href="#venue" className="band-link">
-              Plan your congress visit
-              <MoveUpRight size={19} />
-            </a>
-          </div>
-        </div>
         <section className="about-section container section" id="about">
           <div className="about-intro">
             <div>

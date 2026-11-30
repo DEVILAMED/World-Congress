@@ -63,16 +63,22 @@ p { line-height: 1.65; }
 .experience-section .fee-card-content a > svg { color: var(--color-ink); }
 .experience-section .fee-card-content a:hover { background: var(--color-accent); text-decoration: none; }
 .experience-section .fee-image-note { margin-top: var(--space-md); text-align: center; }
-.congress-statistics { padding-block: var(--space-xl); border-top: 1px solid var(--color-rule); }
-.congress-statistics strong { font-family: var(--font-body); font-size: 38px; font-weight: 500; }
-.congress-statistics .statistic-icon { color: var(--color-focus); }
-.congress-statistics span { font-size: 15px; }
-.congress-band { background: var(--color-paper-2); border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); color: var(--color-ink); }
-.congress-band p,.congress-band .band-link { color: var(--color-ink); }
-.congress-band-inner { min-height: 138px; }
-.countdown-unit > span { color: var(--color-ink); font-size: 40px; }
-.countdown-unit small { color: var(--color-ink-2); }
-.congress-band :focus-visible { outline-color: var(--color-focus); }
+.congress-highlights { background: linear-gradient(115deg,#061342,#13285b); color: var(--color-field-ink); border-top: 4px solid var(--color-accent); }
+.congress-statistics { padding-block: 48px; border-top: 0; }
+.congress-statistics > div + div { border-left-color: var(--color-hero-rule); }
+.congress-statistics strong { font-family: var(--font-body); color: var(--color-field-ink); font-size: 48px; font-weight: 600; }
+.congress-statistics .statistic-icon { color: var(--color-accent); }
+.congress-statistics span { color: var(--color-field-muted); font-size: 15px; }
+.congress-band { background: #ffffff08; border-top: 1px solid var(--color-hero-rule); border-bottom: 0; color: var(--color-field-ink); }
+.congress-band p { color: var(--color-field-ink); }
+.congress-band p strong { color: var(--color-accent); font-weight: 600; }
+.congress-band .band-link { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border: 1px solid var(--color-accent); border-radius: 6px; color: var(--color-accent); }
+.congress-band .band-link:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+.congress-band-inner { min-height: 132px; }
+.countdown { gap: clamp(12px,3vw,40px); }
+.countdown-unit > span { color: var(--color-accent); font-size: 40px; font-weight: 600; }
+.countdown-unit small { color: var(--color-field-muted); }
+.congress-band :focus-visible { outline-color: var(--color-accent); }
 .about-details { background: var(--color-paper-2); border-radius: 12px; }
 .detail-value { font-family: var(--font-body); font-size: 38px; font-weight: 500; }
 .text-link { font-size: 15px; }
@@ -188,7 +194,7 @@ footer :focus-visible { outline-color: var(--color-accent); }
   .experience-section .fee-card-heading { flex-direction: row; min-height: 70px; }
   .experience-section .fee-card-heading h3 { font-size: 23px; }
   .congress-statistics { row-gap: var(--space-xl); }
-  .congress-statistics strong { font-size: 32px; }
+  .congress-statistics strong { font-size: 36px; }
   .congress-statistics span { font-size: 14px; }
   .countdown-unit > span { font-size: 34px; }
   .about-intro .lead { font-size: 19px; }
