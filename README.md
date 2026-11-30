@@ -23,6 +23,7 @@ npm run start
 ## Content and behavior
 
 - Change event details and scientific themes in `lib/congress.ts`.
+- Organiser-supplied congress statistics and all five registration terms are also kept in `lib/congress.ts`. The Schedule of Fees section links to COSCON for current rates and registration; no fee amounts or checkout are hosted here.
 - Main page and interactive sections: `components/congress-site.tsx`.
 - Styles: `app/globals.css`; shared design tokens: `tokens.css`.
 - All photographs and fonts are served locally from `public/`.
