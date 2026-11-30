@@ -294,18 +294,6 @@ export default function CongressSite() {
             </div>
           </div>
         </section>
-        <div
-          className="container congress-statistics"
-          aria-label="Congress at a glance"
-        >
-          {congressStatistics.map((stat, index) => (
-            <div key={stat.label}>
-              <ContentIcon icon={statisticIcons[index]} className="statistic-icon" />
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </div>
-          ))}
-        </div>
         <div className="congress-band">
           <div className="container congress-band-inner">
             <p>
@@ -320,7 +308,20 @@ export default function CongressSite() {
             </a>
           </div>
         </div>
-        <section className="about-section container section" id="about">
+        <div
+          className="container congress-statistics"
+          aria-label="Congress at a glance"
+        >
+          {congressStatistics.map((stat, index) => (
+            <div key={stat.label}>
+              <ContentIcon icon={statisticIcons[index]} className="statistic-icon" />
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+        <section className="section-band section-band-tint" id="about">
+          <div className="about-section container section">
           <div className="about-intro">
             <div>
               <h2>
@@ -375,6 +376,7 @@ export default function CongressSite() {
               Ideas worth sharing.
             </div>
           </div>
+                  </div>
         </section>
         <section
           className="fees-section"
@@ -461,7 +463,8 @@ export default function CongressSite() {
             </a>
           </div>
         </section>
-        <section className="faculty-section container section" id="faculty">
+        <section className="section-band section-band-tint" id="faculty">
+          <div className="faculty-section container section">
           <div className="faculty-title">
             <Globe2 size={52} strokeWidth={1} />
             <h2>
@@ -483,6 +486,7 @@ export default function CongressSite() {
               <MoveUpRight size={18} />
             </button>
           </div>
+                  </div>
         </section>
         <section className="gallery-section" id="gallery">
           <div className="container section">
@@ -551,7 +555,8 @@ export default function CongressSite() {
             </div>
           </div>
         </section>
-        <section className="venue-section container section" id="venue">
+        <section className="section-band section-band-tint" id="venue">
+          <div className="venue-section container section">
           <div className="venue-photos">
             <div className="venue-image">
               <img
@@ -618,6 +623,7 @@ export default function CongressSite() {
               <MoveUpRight size={18} />
             </a>
           </div>
+                  </div>
         </section>
         <section className="program-section" id="program">
           <div className="container section">
@@ -716,11 +722,11 @@ export default function CongressSite() {
           </div>
         </section>
         <ScientificPartners />
-        <section
-          className="terms-section container section"
+        <section className="section-band"
           id="terms"
           aria-labelledby="terms-title"
         >
+          <div className="terms-section container section">
           <div className="terms-heading">
             <ShieldCheck className="terms-icon" size={34} strokeWidth={1.75} aria-hidden="true" />
             <h2 id="terms-title">
@@ -740,8 +746,10 @@ export default function CongressSite() {
               </li>
             ))}
           </ol>
+                  </div>
         </section>
-        <section className="faq-section container">
+        <section className="section-band section-band-tint">
+          <div className="faq-section container">
           <h2>Before you join us.</h2>
           <div className="faq-list">
             {[
@@ -772,6 +780,7 @@ export default function CongressSite() {
               </details>
             ))}
           </div>
+                  </div>
         </section>
         <section className="registration-section" id="registration">
           <div className="container registration-inner">

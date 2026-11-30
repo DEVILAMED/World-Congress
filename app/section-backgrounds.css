@@ -1,0 +1,26 @@
+/* Full-width backgrounds alternate after the countdown and statistics. */
+:root { --color-section-tint: #e4ebf6; }
+.section-band,.fees-section,.gallery-section,.program-section { background: var(--color-paper); }
+.section-band-tint,.scientific-partners { background: var(--color-section-tint); }
+.fees-section { margin-top: 0; }
+.faculty-section,.venue-section {
+  width: 100%;
+  max-width: var(--container);
+  margin-block: 0;
+  padding: var(--space-3xl) var(--gutter);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+}
+.faculty-title > svg,.faculty-section .text-link svg { color: var(--color-focus); }
+.faculty-copy > p,.faculty-copy > .lead { color: var(--color-ink-2); }
+.faculty-section .text-link { color: var(--color-ink); border-bottom-color: var(--color-rule); }
+.faculty-section :focus-visible { outline-color: var(--color-focus); }
+.gallery-section .section { padding-top: var(--space-3xl); }
+.faq-section { padding-block: var(--space-3xl); }
+.about-details { background: var(--color-paper); }
+@media (max-width: 640px) {
+  .faculty-section,.venue-section { padding: var(--space-2xl) var(--gutter); margin-block: 0; }
+  .gallery-section .section { padding-top: var(--space-2xl); }
+  .faq-section { padding-block: var(--space-2xl); }
+}
