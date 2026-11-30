@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { programmeImages, feeCategories, gallery } from "@/lib/congress-images";
 import RegistrationPricing from "@/components/registration-pricing";
 import ScientificPartners from "@/components/scientific-partners";
-import RegistrationBackground from "@/components/registration-background";
+import SectionBackgroundVideo from "@/components/section-background-video";
 import {
   CalendarDays,
   MapPin,
@@ -355,6 +355,8 @@ export default function CongressSite() {
 </div></section>
         <section className="section-band section-band-tint" id="about">
           <div className="about-section container section">
+          <div className="about-video-panel">
+          <SectionBackgroundVideo />
           <div className="about-intro">
             <div>
               <h2>
@@ -387,7 +389,7 @@ export default function CongressSite() {
               </p>
             </div>
           </div>
-          <figure className="congress-archive-feature"><img src="/images/coscon-2026-community.webp" alt="Delegates at the ILAMED Alumni Meet powered by COSCON, from the official 2026 archive" width="1400" height="934" loading="lazy" /><figcaption><span>A community connected through COSCON. Photo from the official 2026 archive.</span><a href="https://www.cosconcongress.com/4th-congress-2026/" target="_blank" rel="noreferrer">View the congress archive<MoveUpRight size={16} /></a></figcaption></figure>
+          </div>
           <div className="about-details">
             <div>
               <span className="detail-value">25th</span>
@@ -790,7 +792,7 @@ export default function CongressSite() {
                   </div>
         </section>
         <section className="registration-section" id="registration">
-          <RegistrationBackground />
+          <SectionBackgroundVideo />
           <div className="container registration-inner">
             <div>
               <h2>

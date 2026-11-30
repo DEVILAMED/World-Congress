@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 
-export default function RegistrationBackground() {
+export default function SectionBackgroundVideo() {
   const backdropRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [inView, setInView] = useState(false);
@@ -39,10 +39,10 @@ export default function RegistrationBackground() {
   }, [loaded, inView, reducedMotion, userPaused]);
 
   return (
-    <div className="registration-backdrop" ref={backdropRef}>
+    <div className="section-video-backdrop" ref={backdropRef}>
       <video
         ref={videoRef}
-        className="registration-background-video"
+        className="section-background-video"
         src={loaded && !reducedMotion ? "/videos/conference-networking.mp4" : undefined}
         poster="/videos/conference-networking-poster.webp"
         muted
