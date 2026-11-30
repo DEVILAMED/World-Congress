@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./imcas-theme.css";
 export const metadata: Metadata = {
   title: "WCAM 2027 | 25th World Congress of Aesthetic Medicine | COSCON",
   description: "Join the 25th World Congress of Aesthetic Medicine, 12–14 November 2027 at Vivanta by Taj, New Delhi. Hosted by ISAM in collaboration with UIME.",

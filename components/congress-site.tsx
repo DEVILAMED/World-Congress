@@ -44,7 +44,7 @@ import {
 const navigation = [
   ["About", "about"],
   ["Scientific Programme", "program"],
-  ["Fees", "fees"],
+  ["Registration", "fees"],
   ["Venue", "venue"],
 ];
 const statisticIcons = [MicVocal, UsersRound, Globe2, Building2];
@@ -61,6 +61,9 @@ const feeIcons: Record<string, LucideIcon> = {
 };
 function ContentIcon({ icon: Icon, className }: { icon: LucideIcon; className?: string }) {
   return <Icon className={className} size={24} strokeWidth={1.75} aria-hidden="true" />;
+}
+function CongressBrand({ footer = false }: { footer?: boolean }) {
+  return <a href="#" className={footer ? "brand footer-brand" : "brand"} aria-label="25th World Congress of Aesthetic Medicine 2027 home"><img className="brand-logo" src="/images/25th%20WCAM.png" alt="25th World Congress of Aesthetic Medicine, 2027" width="3508" height="842" /><span className="brand-sub">Powered by COSCON</span></a>;
 }
 function Countdown() {
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -96,6 +99,12 @@ function Countdown() {
 
 export default function CongressSite() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerScrolled, setHeaderScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setHeaderScrolled(window.scrollY > 40);
+    update(); window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const [activeTrack, setActiveTrack] = useState(0);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [registrationOpen, setRegistrationOpen] = useState(false);
@@ -186,15 +195,9 @@ export default function CongressSite() {
           </a>
         </div>
       </div>
-      <header className="site-header">
+      <header className={`site-header${headerScrolled || menuOpen ? " is-scrolled" : ""}`}>
         <div className="container header-inner">
-          <a href="#" className="brand" aria-label="COSCON World Congress home">
-            <span className="brand-name">
-              COSCON
-              <span className="brand-orbit" aria-hidden="true" />
-            </span>
-            <span className="brand-sub">World Congress 2027</span>
-          </a>
+          <CongressBrand />
           <nav
             id="mobile-menu"
             className={menuOpen ? "main-nav is-open" : "main-nav"}
@@ -215,7 +218,7 @@ export default function CongressSite() {
                 register();
               }}
             >
-              Registration enquiry
+              Contact us
             </button>
           </nav>
           <button
@@ -234,14 +237,14 @@ export default function CongressSite() {
           <div
             className="hero-photo"
             data-slot="hero"
-            data-alt="India Gate in New Delhi"
+            data-alt="The supplied Vivanta New Delhi panorama at dusk"
           >
             <img
-              src="/images/new-delhi.jpg"
+              src="/images/vivanta-header.webp"
               alt=""
               fetchPriority="high"
-              width="2400"
-              height="1600"
+              width="1914"
+              height="822"
             />
           </div>
           <div className="hero-wash" />
@@ -293,6 +296,33 @@ export default function CongressSite() {
             </div>
           </div>
         </section>
+        <section className="experience-section" aria-labelledby="experience-title"><div className="container"><h2 id="experience-title">Your congress. Your experience.</h2>            <div className="fee-categories" tabIndex={0} role="region" aria-label="Congress experiences">
+              {feeCategories.map((category) => (
+                <div key={category.title}>
+                  <img
+                    className="fee-card-image"
+                    src={category.image}
+                    style={{ objectPosition: category.position }}
+                    alt={category.alt}
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div className="fee-card-content">
+                    <div className="fee-card-heading"><ContentIcon icon={feeIcons[category.title]} /><h3>{category.title}</h3></div>
+                    <a
+                      href="#registration-rates"
+                    >
+                      View rates
+                      <MoveUpRight size={16} />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p className="fee-image-note">Photographs from past COSCON events. Arrangements for WCAM 2027 may differ.</p>
+</div></section>
         <div
           className="container congress-statistics"
           aria-label="Congress at a glance"
@@ -407,32 +437,6 @@ export default function CongressSite() {
                 <figcaption>Practical learning from the official COSCON 2026 archive</figcaption>
               </figure>
             </div>
-            <div className="fee-categories">
-              {feeCategories.map((category) => (
-                <div key={category.title}>
-                  <img
-                    className="fee-card-image"
-                    src={category.image}
-                    style={{ objectPosition: category.position }}
-                    alt={category.alt}
-                    width="800"
-                    height="500"
-                    loading="lazy"
-                  />
-                  <div className="fee-card-content">
-                    <div className="fee-card-heading"><ContentIcon icon={feeIcons[category.title]} /><h3>{category.title}</h3></div>
-                    <a
-                      href="#registration-rates"
-                    >
-                      View rates
-                      <MoveUpRight size={16} />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="fee-image-note">Photographs from past COSCON events. Arrangements for WCAM 2027 may differ.</p>
             <RegistrationPricing registrationUrl={congress.officialWebsite} />
             <div className="fees-actions">
               <div>
@@ -797,10 +801,7 @@ export default function CongressSite() {
       <footer>
         <div className="container footer-top">
           <div>
-            <a className="brand footer-brand" href="#">
-              <span className="brand-name">COSCON</span>
-              <span className="brand-sub">World Congress 2027</span>
-            </a>
+            <CongressBrand footer />
             <p>
               25th World Congress
               <br />
@@ -842,11 +843,7 @@ export default function CongressSite() {
             collaboration with UIME.
           </span>
           <span>
-            Delhi photograph:{" "}
-            <a href="https://unsplash.com/" target="_blank" rel="noreferrer">
-              Unsplash
-            </a>
-            . Hotel photographs:{" "}
+            Header photograph and congress logo: supplied assets. Hotel photographs:{" "}
             <a
               href="https://www.vivantahotels.com/en-in/hotels/vivanta-new-delhi/gallery"
               target="_blank"

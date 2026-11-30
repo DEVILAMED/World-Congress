@@ -32,3 +32,9 @@ The page now uses official COSCON 2023–2026 archive photos for its introductio
 programme, fee cards and six-photo gallery. Previously generated assets are retained
 but no longer displayed. Original media IDs and URLs for all newly selected files
 are in COSCON-ARCHIVE-SOURCES.json. Selection and captions: lib/congress-images.ts.
+
+Organiser-supplied header assets, added 30 November 2026:
+- 25th WCAM.png: supplied World Congress logo, used unchanged in navigation and footer
+- Twilight Glow Over a Modern Hotel (1).png: supplied hotel panorama
+- vivanta-header.webp: optimized WebP copy of the supplied panorama
+Design reference: https://www.imcas.com/en (layout and typography; no IMCAS branding copied).
