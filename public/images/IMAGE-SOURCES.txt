@@ -19,3 +19,10 @@ Public derivatives are optimized WebP files:
 - aesthetic-innovation.webp: ultrasound technology with a silicone training model
 - aesthetic-workshops.webp: collaborative practical training on an anatomy model
 Final generation prompts: .hallmark/image-prompts.json
+
+Fee category image headers, generated with the built-in image_gen tool:
+- congress-registration.webp: conference badge collection
+- congress-masterclasses.webp: small-group expert teaching
+- congress-gala.webp: conceptual gala dinner setting, not a verified Vivanta ballroom
+Hands-on Workshops reuses aesthetic-workshops.webp.
+Final prompts: .hallmark/fee-image-prompts.json

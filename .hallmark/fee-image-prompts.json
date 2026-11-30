@@ -1,0 +1,19 @@
+{
+  "mode": "built-in image_gen",
+  "purpose": "Photo headers for the four fee category cards",
+  "reused": "Hands-on Workshops reuses public/images/aesthetic-workshops.webp from the previous generation; its prompt is in image-prompts.json.",
+  "prompts": [
+    {
+      "key": "registration",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 photograph for a Conference Registration card on an aesthetic medicine congress website. Close editorial photograph of a welcoming conference check-in desk in a refined modern Indian hotel. A professional South Asian female event host hands a plain blank navy lanyard badge to a delegate in a dark suit, cropped at hands and shoulders, with softly blurred people in the background. Warm natural daylight, tasteful midnight navy and subtle coral details, polished stone desk. Focus on welcoming arrival and the exchange of the blank badge, simple composition that remains readable in a small card. No readable text, no logos, no watermarks, no banners. Conceptual image, not actual WCAM participants or an actual venue."
+    },
+    {
+      "key": "masterclasses",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 photograph for a Masterclasses card on an aesthetic medicine congress website. Candid premium editorial photograph of a small professional medical teaching class. A South Asian female expert in a navy blazer explains a plain facial anatomy teaching model to four attentive seated adult medical professionals in a bright contemporary seminar room. A neutral unbranded projection screen out of focus, no legible content. Warm daylight, navy, white and subtle coral accents, natural skin texture, realistic anatomy and hands, respectful professional scene. Clear central subject, readable at small card size. No text, no logos, no watermarks, no real patients, no invasive procedure. Conceptual educational image, not actual WCAM faculty or sessions."
+    },
+    {
+      "key": "gala",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 photograph for a Gala Dinner card on an international medical congress website. Premium hospitality editorial photograph of an elegant gala dinner setting in a contemporary upscale hotel ballroom in New Delhi, India, without representing a specific real venue. Round banquet tables with immaculate ivory linens, fine glassware, restrained white and soft coral floral centerpieces, warm amber candlelight and beautiful chandeliers, midnight navy chairs. A few softly blurred adult guests in formal evening attire in the background. The foreground table setting is the subject. Warm celebratory light, refined and inviting, realistic photography, composition readable in a small card. No text, no logos, no watermarks, no readable place cards. Conceptual scene, not an actual WCAM dinner or verified Vivanta ballroom."
+    }
+  ]
+}
