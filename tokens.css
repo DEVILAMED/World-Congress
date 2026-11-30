@@ -16,6 +16,6 @@
   --color-coral-wash: #fff9e4; --color-hero-shadow: #060e2538; --color-card-shadow: #15233d0a;
   --color-hero-left: #04113bd9; --color-hero-right: #04113b10; --color-hero-bottom: #020d35a6;
   --color-header-solid: #061342f5; --color-header-top: #020d35ad; --color-card-top: #020d35e0; --color-card-middle: #020d3514; --color-card-bottom: #020d35f0;
-  --font-display: "Antic Didone", Georgia, serif; --font-body: "Figtree", Arial, sans-serif;
+  --font-body: "Figtree", Arial, sans-serif; --font-display: var(--font-body);
   --radius-card: 20px; --radius-pill: 999px; --z-sticky-nav: 300; --z-modal: 400;
 }
