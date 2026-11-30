@@ -26,6 +26,7 @@ npm run start
 - Main page and interactive sections: `components/congress-site.tsx`.
 - Styles: `app/globals.css`; shared design tokens: `tokens.css`.
 - All photographs and fonts are served locally from `public/`.
+- The venue section uses two official Vivanta New Delhi, Dwarka photographs, with a link to the hotel gallery. Original asset sources are recorded in `public/images/IMAGE-SOURCES.txt`.
 - The countdown uses the published event date. It counts to midnight in India on the first congress day. The calendar file uses all-day dates.
 - Registration enquiry validates the form and prepares a `mailto:` link. The visitor must open their email app and send the enquiry. There is no registration database, payment integration, or automatic email submission.
 - Faculty and the detailed scientific schedule are awaiting announcement. Scientific themes are clearly marked as indicative.
