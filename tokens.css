@@ -1,0 +1,19 @@
+/* Hallmark - shared COSCON design tokens - v2.0.0 */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: .8125rem; --text-sm: .875rem; --text-md: 1rem; --text-lg: 1.25rem;
+  --text-display: clamp(3rem,5.1vw,5.5rem); --text-section: clamp(2.5rem,3.2vw,3.5rem); --text-title: 1.65rem; --text-lead: 1.25rem;
+  --ease-out: cubic-bezier(.16,1,.3,1); --dur-short: 220ms; --dur-micro: 120ms;
+  --container: 1408px; --gutter: 64px; --gap-columns: 40px;
+  --color-paper: #ffffff; --color-paper-2: #f3f5fa; --color-paper-3: #e7ecf5;
+  --color-ink: #172540; --color-ink-2: #526078; --color-muted: #66728a;
+  --color-rule: #dce2ee; --color-accent: #ff9989; --color-accent-ink: #19243c; --color-focus: #a53f34;
+  --color-field: #122039; --color-field-ink: #ffffff; --color-field-muted: #c3cee0;
+  --color-accent-hover: #ffb5a9; --color-error: #ac303e; --color-success: #24634e;
+  --color-wash-top: #101e38c7; --color-wash-middle: #152642b8; --color-wash-bottom: #0e1c35f0;
+  --color-overlay: #0b1429c9; --color-clear: transparent; --color-shadow: #1725400f;
+  --color-nav-glass: #ffffffed; --color-hero-rule: #ffffff38; --color-hero-glass: #ffffff0b;
+  --color-coral-wash: #fff0ec; --color-hero-shadow: #060e2538; --color-card-shadow: #15233d0a;
+  --font-display: "Libre Bodoni", Georgia, serif; --font-body: "Poppins", Arial, sans-serif;
+  --radius-card: 20px; --radius-pill: 999px; --z-sticky-nav: 300; --z-modal: 400;
+}

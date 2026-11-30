@@ -1,0 +1,6 @@
+{
+  "scanned": "2026-11-30",
+  "findings": { "workspace": "Empty", "brand": "COSCON gold and Poppins verified from homepage", "framework": "Next.js requested", "reference": "Global Aesthetics Summit homepage and layout assets inspected" },
+  "preserve": ["COSCON brand accent", "Poppins typography", "verified WCAM event details", "reference congress layout"],
+  "introduce": ["Next.js App Router", "responsive congress page", "calendar download", "scientific theme tabs", "gallery", "email enquiry"]
+}

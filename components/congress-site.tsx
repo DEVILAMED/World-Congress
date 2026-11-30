@@ -1,0 +1,98 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { CalendarDays, MapPin, Mail, Phone, Menu, X, Globe2, MoveUpRight, Plus, Minus, CalendarPlus, Play, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { congress, interests, programTracks } from "@/lib/congress";
+
+const navigation = [["About", "about"], ["Scientific program", "program"], ["Faculty", "faculty"], ["Venue", "venue"]];
+const gallery = [
+  { image: "congress-2025.jpg", title: "COSCON Dubai 2025", description: "A global community, on one stage." },
+  { image: "congress-2024.jpg", title: "COSCON 2024", description: "Conversations that continue beyond the congress." },
+  { image: "congress-2023.jpg", title: "Pre-congress 2023", description: "Where shared learning begins." },
+];
+function Countdown() {
+  const [remaining, setRemaining] = useState<number | null>(null);
+  useEffect(() => {
+    const update = () => setRemaining(Math.max(0, new Date(congress.startDate).getTime() - Date.now()));
+    update(); const interval = setInterval(update, 1000); return () => clearInterval(interval);
+  }, []);
+  const values = remaining === null ? ["—", "—", "—", "—"] : [Math.floor(remaining / 86400000), Math.floor(remaining / 3600000) % 24, Math.floor(remaining / 60000) % 60, Math.floor(remaining / 1000) % 60].map(n => String(n).padStart(2, "0"));
+  return <div className="countdown" aria-label="Time until the congress">{values.map((value, index) => <div className="countdown-unit" key={index}><span>{value}</span><small>{["Days", "Hours", "Minutes", "Seconds"][index]}</small></div>)}</div>;
+}
+
+export default function CongressSite() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeTrack, setActiveTrack] = useState(0);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [registrationOpen, setRegistrationOpen] = useState(false);
+  const [formError, setFormError] = useState("");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [draftReady, setDraftReady] = useState(false);
+  const [draftUrl, setDraftUrl] = useState("");
+  const register = () => { setDraftReady(false); setFormError(""); setRegistrationOpen(true); dialogRef.current?.showModal(); };
+  const closeDialog = () => { dialogRef.current?.close(); setRegistrationOpen(false); };
+  useEffect(() => {
+    if (!registrationOpen) return;
+    const old = document.body.style.overflowY;
+    document.body.style.overflowY = "hidden";
+    return () => { document.body.style.overflowY = old; };
+  }, [registrationOpen]);
+  const track = programTracks[activeTrack];
+  const currentPhoto = gallery[galleryIndex];
+  function prepareEnquiry(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") || "").trim();
+    const email = String(form.get("email") || "").trim();
+    if (!name || !email) { setFormError("Please enter your name and email address."); return; }
+    const subject = encodeURIComponent(`WCAM 2027: ${form.get("interest")}`);
+    const body = encodeURIComponent(`Hello COSCON team,\n\nI would like information about ${form.get("interest")} for WCAM 2027.\n\nName: ${name}\nEmail: ${email}\nQualification: ${form.get("qualification")}\n\n${form.get("message") || "Please share the next steps and current registration details."}\n\nThank you.`);
+    setDraftUrl(`mailto:${congress.email}?subject=${subject}&body=${body}`);
+    setFormError(""); setDraftReady(true);
+  }
+  function addToCalendar() {
+    const event = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//COSCON//WCAM 2027//EN", "BEGIN:VEVENT", "UID:wcam2027@cosconcongress.com", "DTSTAMP:20261130T000000Z", "DTSTART;VALUE=DATE:20271112", "DTEND;VALUE=DATE:20271115", `SUMMARY:${congress.title}`, "LOCATION:Vivanta by Taj\, New Delhi\, India", `DESCRIPTION:For the confirmed timetable visit ${congress.officialWebsite}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const url = URL.createObjectURL(new Blob([event], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a"); a.href = url; a.download = "WCAM-2027.ics"; a.click(); URL.revokeObjectURL(url);
+  }
+  return <>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <div className="utility-bar"><div className="container utility-inner"><span><CalendarDays size={14} />{congress.dates}<span className="utility-location"><MapPin size={14} />{congress.city}</span></span><a href={`mailto:${congress.email}`}><Mail size={14} />{congress.email}</a></div></div>
+    <header className="site-header"><div className="container header-inner">
+      <a href="#" className="brand" aria-label="COSCON World Congress home"><span className="brand-name">COSCON<span className="brand-orbit" aria-hidden="true" /></span><span className="brand-sub">World Congress 2027</span></a>
+      <nav id="mobile-menu" className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">{navigation.map(([label, id]) => <a href={`#${id}`} key={id} onClick={() => setMenuOpen(false)}>{label}</a>)}<a href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a><button className="button nav-register" onClick={() => { setMenuOpen(false); register(); }}>Register your interest</button></nav>
+      <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+    </div></header>
+    <main id="main">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-photo" data-slot="hero" data-alt="India Gate in New Delhi"><img src="/images/new-delhi.jpg" alt="" fetchPriority="high" width="2400" height="1600" /></div>
+        <div className="hero-wash" />
+        <div className="container hero-content">
+          <a href="#about" className="edition-link"><Globe2 size={16} />25th edition of a global gathering</a>
+          <h1 id="hero-title">World Congress<br />of Aesthetic Medicine</h1>
+          <p>Advancing aesthetic medicine, together in the heart of India.</p>
+          <div className="hero-meta"><span><CalendarDays />{congress.dates}</span><span><MapPin />Vivanta by Taj, New Delhi</span></div>
+          <div className="hero-actions"><button className="button" onClick={register}>Register your interest</button><a className="button button-outline" href="#program">Explore the scientific program</a></div>
+          <div className="hero-bottom"><div className="hosted-by"><span>Hosted by <strong>ISAM</strong></span><span>In collaboration with <strong>UIME</strong></span></div><button className="calendar-link" onClick={addToCalendar}><CalendarPlus size={17} />Save the date</button></div>
+        </div>
+        
+      </section>
+      <div className="congress-band"><div className="container congress-band-inner"><p>The world comes together<br /><strong>in New Delhi.</strong></p><Countdown /><a href="#venue" className="band-link">Plan your congress visit<MoveUpRight size={19} /></a></div></div>
+      <section className="about-section container section" id="about"><div className="about-intro"><div><h2>A world of knowledge.<br />One shared purpose.</h2><a className="text-link" href={congress.officialWebsite} target="_blank" rel="noreferrer">Discover COSCON<MoveUpRight size={18} /></a></div><div><p className="lead">ISAM welcomes the global aesthetic community to India for WCAM 2027.</p><p>In collaboration with UIME, the congress continues the scientific exchange of COSCON Dubai 2025 and COSCON India 2026.</p></div></div><div className="about-details"><div><span className="detail-value">25th</span><span>World Congress edition</span></div><div><span className="detail-value">3 days</span><span>12 to 14 November 2027</span></div><div><Globe2 className="detail-globe" strokeWidth={1} /><span>A global aesthetic community</span></div><div className="about-note">Physicians. Surgeons.<br />Researchers. Industry.<br />Ideas worth sharing.</div></div></section>
+      <section className="program-section" id="program"><div className="container section"><div className="section-top"><h2>The science.<br />The skills. The exchange.</h2><p>A look at the scientific themes.<br />Detailed program to be announced.</p></div><div className="program-layout"><div className="program-tabs" role="tablist" aria-label="Scientific themes" aria-orientation="vertical">{programTracks.map((item, i) => <button key={item.id} id={`tab-${item.id}`} role="tab" aria-selected={i === activeTrack} aria-controls="program-panel" tabIndex={i === activeTrack ? 0 : -1} onClick={() => setActiveTrack(i)} onKeyDown={event => { if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) { event.preventDefault(); const next = event.key === "Home" ? 0 : event.key === "End" ? programTracks.length - 1 : (i + (event.key === "ArrowDown" ? 1 : -1) + programTracks.length) % programTracks.length; setActiveTrack(next); document.getElementById(`tab-${programTracks[next].id}`)?.focus(); } }}>{item.name}<MoveUpRight size={20} /></button>)}</div><div id="program-panel" className="program-panel" role="tabpanel" aria-labelledby={`tab-${track.id}`} tabIndex={0}><h3>{track.title}</h3><p>{track.description}</p><ul>{track.topics.map(topic => <li key={topic}><Plus size={17} />{topic}</li>)}</ul><span className="program-note">Themes are indicative; sessions and faculty await confirmation.</span></div></div></div></section>
+      <section className="faculty-section container section" id="faculty"><div className="faculty-title"><Globe2 size={52} strokeWidth={1} /><h2>Different perspectives.<br />A shared specialty.</h2></div><div className="faculty-copy"><p className="lead">Meet the people moving aesthetic medicine forward.</p><p>The WCAM 2027 faculty and organizing committee will be announced here. Connect with the secretariat for speaking and scientific participation enquiries.</p><button className="text-link" onClick={register}>Enquire about participation<MoveUpRight size={18} /></button></div></section>
+      <section className="gallery-section" id="gallery"><div className="container section"><div className="section-top"><h2>The COSCON connection.</h2><div className="gallery-controls"><button aria-label="Previous congress photo" onClick={() => setGalleryIndex((galleryIndex + gallery.length - 1) % gallery.length)}><ChevronLeft /></button><button aria-label="Next congress photo" onClick={() => setGalleryIndex((galleryIndex + 1) % gallery.length)}><ChevronRight /></button></div></div><figure className="gallery-figure"><img src={`/images/${currentPhoto.image}`} alt={currentPhoto.title === "COSCON Dubai 2025" ? "COSCON Dubai 2025 participants receiving certificates on stage" : `Participants at ${currentPhoto.title}`} width="1000" height="667" loading="lazy" /><figcaption><div><h3>{currentPhoto.title}</h3><p>{currentPhoto.description}</p></div><a href="https://www.youtube.com/@IndianSocietyofAesthetic" target="_blank" rel="noreferrer" className="watch-link"><Play size={17} />Watch congress highlights</a></figcaption></figure><div className="gallery-pagination" aria-label="Select congress photograph">{gallery.map((photo, i) => <button key={photo.image} className={i === galleryIndex ? "selected" : ""} onClick={() => setGalleryIndex(i)} aria-pressed={i === galleryIndex}>{["Dubai 2025", "India 2024", "Pre-congress"][i]}</button>)}</div></div></section>
+      <section className="venue-section container section" id="venue"><div className="venue-image"><img src="/images/new-delhi.jpg" alt="India Gate at sunset in New Delhi, the congress host city" width="2400" height="1600" loading="lazy" /><span>New Delhi, India</span></div><div className="venue-copy"><h2>Meet us<br />in New Delhi.</h2><p className="lead">A global conversation.<br />An unmistakably Indian welcome.</p><div className="venue-address"><MapPin size={21} /><div><strong>Vivanta by Taj</strong><span>New Delhi, India</span></div></div><p>{congress.dates}<br />Contact the secretariat for travel and accommodation information.</p><a className="text-link" href="https://www.google.com/maps/search/?api=1&query=Vivanta+New+Delhi+Dwarka" target="_blank" rel="noreferrer">Explore the location<MoveUpRight size={18} /></a></div></section>
+      <section className="faq-section container"><h2>Before you join us.</h2><div className="faq-list">{[
+        ["When and where is WCAM 2027?", "The congress takes place from 12 to 14 November 2027 at Vivanta by Taj, New Delhi, India, as published on the COSCON website."],
+        ["Who is the congress for?", "The congress welcomes dermatologists, aesthetic physicians, cosmetic surgeons, researchers, industry professionals and the wider aesthetic medicine community."],
+        ["How do I register?", "Use Register your interest to prepare an email enquiry to the COSCON secretariat, or visit the official COSCON website to review current registration options. Registration is handled by the official COSCON team."],
+        ["Is the scientific program available?", "The detailed WCAM 2027 timetable, confirmed faculty and workshop arrangements will be added when announced. The themes on this page are an indicative preview."],
+      ].map(([question, answer]) => <details key={question}><summary>{question}<Plus className="faq-plus" size={20} /><Minus className="faq-minus" size={20} /></summary><p>{answer}</p></details>)}</div></section>
+      <section className="registration-section" id="registration"><div className="container registration-inner"><div><h2>Your next conversation<br />starts in New Delhi.</h2><p>12 to 14 November 2027. Be part of WCAM.</p></div><button className="button" onClick={register}>Register your interest</button></div></section>
+    </main>
+    <footer><div className="container footer-top"><div><a className="brand footer-brand" href="#"><span className="brand-name">COSCON</span><span className="brand-sub">World Congress 2027</span></a><p>25th World Congress<br />of Aesthetic Medicine</p></div><div className="footer-links"><a href="#about">About the congress</a><a href="#program">Scientific program</a><a href="#venue">Venue & travel</a><a href={congress.officialWebsite} target="_blank" rel="noreferrer">COSCON website</a></div><div className="footer-contact"><a href={`mailto:${congress.email}`}><Mail size={17} />{congress.email}</a><a href="tel:+917669331123"><Phone size={17} />{congress.phone}</a><a href="https://www.instagram.com/coscon.congress/" target="_blank" rel="noreferrer">Follow COSCON on Instagram<MoveUpRight size={16} /></a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} COSCON Congress. Hosted by ISAM in collaboration with UIME.</span><span>Delhi photograph: <a href="https://unsplash.com/" target="_blank" rel="noreferrer">Unsplash</a>. Congress photographs: COSCON.</span></div></footer>
+    <dialog ref={dialogRef} className="registration-dialog" onCancel={() => setRegistrationOpen(false)} onClick={e => { if (e.target === e.currentTarget) closeDialog(); }} aria-labelledby="registration-title"><button className="dialog-close" aria-label="Close registration enquiry" onClick={closeDialog}><X /></button>{draftReady ? <div className="enquiry-ready"><Check size={38} /><h2 id="registration-title">Your enquiry is ready.</h2><p>Open your email app to review and send it to the COSCON secretariat. Your details have not been submitted.</p><a className="button" href={draftUrl}>Open email enquiry</a><button className="text-link" onClick={() => setDraftReady(false)}>Edit your details</button></div> : <><h2 id="registration-title">Be part of WCAM 2027.</h2><p>Prepare an enquiry for the COSCON secretariat.</p><form onSubmit={prepareEnquiry}><label>Full name<input name="name" autoComplete="name" required maxLength={120} placeholder="Your full name" /></label><label>Email address<input name="email" type="email" autoComplete="email" required maxLength={180} placeholder="you@example.com" /></label><div className="form-row"><label>Qualification<select name="qualification"><option>MBBS</option><option>MD / MS</option><option>MDS / BDS</option><option>BAMS / BUMS / BHMS</option><option>Nursing</option><option>Other</option></select></label><label>I am interested in<select name="interest">{interests.map(interest => <option key={interest}>{interest}</option>)}</select></label></div><label>Message (optional)<textarea name="message" rows={3} maxLength={1500} placeholder="Tell us how you would like to participate." /></label>{formError && <p className="form-error" role="alert">{formError}</p>}<p className="form-note">This prepares an email in your email app. Registration and payment are handled by the official COSCON team.</p><button type="submit" className="button">Prepare my enquiry</button></form></>}</dialog>
+  </>;
+}
+

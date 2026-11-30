@@ -1,0 +1,19 @@
+[
+  {
+    "date": "2026-11-30",
+    "shape": "congress panorama",
+    "theme": "custom, inherited COSCON brand",
+    "axes": "light/roman-serif/warm",
+    "hero": "centered photographic congress banner",
+    "nav": "event utility strip and congress masthead",
+    "footer": "compact congress contact directory",
+    "imagery": "local Delhi photograph and official COSCON congress archive",
+    "photos": ["new-delhi.jpg", "congress-2025.jpg", "congress-2024.jpg", "congress-2023.jpg"],
+    "entry": "app/page.tsx",
+    "fingerprint": "centered-banner/countdown-band/editorial-about/tabbed-themes/archive-gallery/destination/enquiry",
+    "sections": ["hero", "countdown", "about", "program", "faculty announcement", "gallery", "venue", "FAQ", "registration", "footer"],
+    "signature": "India Gate behind the World Congress title",
+    "waived": { "44c": "User requested summit-like banner; countdown band completes first viewport", "59": "Compact utility strip and nav serve event information", "77": "Single closing band provides event participation action" },
+    "prompt": "Next.js World Congress website organized by COSCON, similar layout to Global Aesthetics Summit, in current folder"
+  }
+]
