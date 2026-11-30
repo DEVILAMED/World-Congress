@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+.git
+.hallmark
+.reference
+.agents
+.codex
+.aws
+.ssh
+.env
+.env.*
+*.tsbuildinfo
+npm-debug.log*
+Dockerfile*
+README.md
+DEPLOYMENT.md

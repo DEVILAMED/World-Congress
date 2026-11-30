@@ -13,6 +13,8 @@ Open http://localhost:3000. On Windows PowerShell, use `npm.cmd` if script execu
 
 ## Production
 
+For Hostinger VPS through Coolify, use the included `Dockerfile` and follow [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ```sh
 npm run build
 npm run start
