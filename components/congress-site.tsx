@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { programmeImages, feeCategories, gallery } from "@/lib/congress-images";
 import RegistrationPricing from "@/components/registration-pricing";
+import ScientificPartners from "@/components/scientific-partners";
 import {
   CalendarDays,
   MapPin,
@@ -718,6 +719,7 @@ export default function CongressSite() {
             </div>
           </div>
         </section>
+        <ScientificPartners />
         <section
           className="terms-section container section"
           id="terms"
