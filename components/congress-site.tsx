@@ -190,11 +190,8 @@ export default function CongressSite() {
       <header className="site-header">
         <div className="container header-inner">
           <a href="#" className="brand" aria-label="COSCON World Congress home">
-            <span className="brand-name">
-              COSCON
-              <span className="brand-orbit" aria-hidden="true" />
-            </span>
-            <span className="brand-sub">World Congress 2027</span>
+            <img className="brand-logo" src="/images/25th%20WCAM.png" alt="25th World Congress of Aesthetic Medicine 2027" width="3508" height="842" />
+            <span className="brand-sub">Powered by COSCON</span>
           </a>
           <nav
             id="mobile-menu"
@@ -808,9 +805,9 @@ export default function CongressSite() {
       <footer>
         <div className="container footer-top">
           <div>
-            <a className="brand footer-brand" href="#">
-              <span className="brand-name">COSCON</span>
-              <span className="brand-sub">World Congress 2027</span>
+            <a className="brand footer-brand" href="#" aria-label="World Congress home">
+              <img className="brand-logo" src="/images/25th%20WCAM.png" alt="25th World Congress of Aesthetic Medicine 2027" width="3508" height="842" loading="lazy" />
+              <span className="brand-sub">Powered by COSCON</span>
             </a>
             <p>
               25th World Congress

@@ -1,0 +1,24 @@
+/* Original organiser-supplied gold artwork, displayed on navy for contrast. */
+.brand-logo { width: 280px; height: auto; padding: 10px 12px; border-radius: 6px; background: var(--color-field); }
+.brand { max-width: 100%; }
+.footer-brand .brand-logo { width: 280px; }
+.site-header { background: var(--color-field); color: var(--color-field-ink); border-bottom-color: var(--color-hero-rule); backdrop-filter: none; }
+.site-header .brand-sub { color: var(--color-field-muted); }
+.site-header .main-nav { background: var(--color-field); border-top-color: var(--color-hero-rule); }
+.site-header .main-nav > a { color: var(--color-field-ink); }
+.site-header .main-nav > a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+.site-header .menu-toggle { color: var(--color-field-ink); }
+.site-header :focus-visible { outline-color: var(--color-accent); }
+@media (min-width: 901px) and (max-width: 1100px) {
+  .menu-toggle { display: block; }
+  .main-nav { display: none; position: absolute; inset: 98px 0 auto; padding: var(--space-lg) var(--gutter); background: var(--color-paper); border-top: 1px solid var(--color-rule); box-shadow: 0 12px 20px var(--color-shadow); }
+  .main-nav.is-open { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-md); }
+  .main-nav > a { font-size: var(--text-md); }
+}
+@media (max-width: 640px) {
+  .site-header .brand { max-width: calc(100% - 52px); }
+  .brand-logo { width: 230px; padding: 8px 10px; }
+  .header-inner { min-height: 96px; gap: var(--space-sm); }
+  .main-nav { top: 96px; }
+  .footer-brand .brand-logo { width: 260px; }
+}
