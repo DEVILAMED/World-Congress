@@ -114,6 +114,7 @@ footer { background: var(--color-field); color: var(--color-field-ink); }
 .footer-top a:hover { color: var(--color-accent); }
 footer :focus-visible { outline-color: var(--color-accent); }
 .footer-brand .brand-logo { width: 280px; }
+.faculty-section,.venue-section { max-width: calc(var(--container) - var(--gutter) * 2); }
 .scientific-partners { background: #fff; border-block: 1px solid var(--color-rule); }
 .scientific-partners-heading { max-width: 720px; margin-bottom: 40px; }
 .scientific-partners-heading h2 { margin-bottom: 16px; }
