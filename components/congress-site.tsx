@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { programmeImages, feeCategories, gallery } from "@/lib/congress-images";
+import RegistrationPricing from "@/components/registration-pricing";
 import {
   CalendarDays,
   MapPin,
@@ -675,11 +676,9 @@ export default function CongressSite() {
                   <div className="fee-card-content">
                     <div className="fee-card-heading"><ContentIcon icon={feeIcons[category.title]} /><h3>{category.title}</h3></div>
                     <a
-                      href={congress.officialWebsite}
-                      target="_blank"
-                      rel="noreferrer"
+                      href="#registration-rates"
                     >
-                      Check current rates
+                      View rates
                       <MoveUpRight size={16} />
                     </a>
                   </div>
@@ -688,6 +687,7 @@ export default function CongressSite() {
             </div>
 
             <p className="fee-image-note">Photographs from past COSCON events. Arrangements for WCAM 2027 may differ.</p>
+            <RegistrationPricing registrationUrl={congress.officialWebsite} />
             <div className="fees-actions">
               <div>
                 <p>

@@ -455,3 +455,63 @@ footer { background: var(--color-paper-2); }
   .fee-card-heading > svg { width: 22px; height: 22px; }
 }
 @media (max-width: 360px) { .fee-card-heading { flex-direction: row; min-height: 3.3rem; } }
+
+/* Organiser-supplied pricing and undated Super Early Bird privileges. */
+.registration-pricing { margin-top: var(--space-2xl); }
+.rates-panel { border-radius: var(--radius-card); background: var(--color-paper); overflow: clip; scroll-margin-top: var(--space-3xl); }
+.rates-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); background: var(--color-field); color: var(--color-field-ink); padding: var(--space-lg); }
+.rates-heading h3 { display: flex; align-items: center; gap: var(--space-sm); font-family: var(--font-body); font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+.rates-heading h3 > svg { color: var(--color-accent); flex-shrink: 0; }
+.rates-heading > span { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-xs); white-space: nowrap; color: var(--color-field-muted); }
+.rates-periods { display: none; }
+.registration-rates-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.registration-rates-table th,.registration-rates-table td { padding: var(--space-lg); text-align: center; border-bottom: 1px solid var(--color-rule); }
+.registration-rates-table th:first-child { width: 31%; text-align: left; }
+.registration-rates-table thead th { background: var(--color-paper-3); color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; vertical-align: middle; }
+.registration-rates-table thead th span { display: block; }
+.registration-rates-table thead th small { display: block; margin-top: var(--space-2xs); font-size: 12px; font-weight: 400; color: var(--color-ink-2); }
+.registration-rates-table tbody th { font-size: var(--text-sm); font-weight: 500; }
+.registration-rates-table th:nth-child(2),.registration-rates-table td:nth-child(2) { background: var(--color-coral-wash); }
+.registration-rates-table td strong { font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.registration-rates-table td:nth-child(2) strong { color: var(--color-focus); }
+.mobile-rate-label { display: none; }
+.rates-tax-note { padding: var(--space-md) var(--space-lg); font-size: var(--text-xs); line-height: 1.7; }
+.early-bird-offer { margin-top: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-field); color: var(--color-field-ink); }
+.offer-intro { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); }
+.offer-intro > div { max-width: 780px; }
+.offer-label { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-accent); margin-bottom: var(--space-md); }
+.offer-intro h3 { font-size: clamp(2.2rem,3vw,3.4rem); }
+.offer-intro p { color: var(--color-field-muted); margin-top: var(--space-md); font-size: var(--text-md); }
+.offer-benefits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: var(--space-xl); gap: var(--space-lg); }
+.offer-benefit { padding: var(--space-lg) 0; border-top: 1px solid var(--color-hero-rule); }
+.offer-benefit > svg { color: var(--color-accent); margin-bottom: var(--space-lg); }
+.offer-benefit h4 { font-family: var(--font-body); font-size: 18px; font-weight: 500; line-height: 1.5; margin: 0; text-wrap: balance; }
+.offer-benefit p { color: var(--color-field-muted); font-size: var(--text-sm); margin-top: var(--space-sm); line-height: 1.8; }
+.offer-footer { display: flex; align-items: flex-start; gap: var(--space-sm); margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-hero-rule); color: var(--color-field-ink); font-size: var(--text-sm); }
+.offer-footer > svg { flex-shrink: 0; color: var(--color-accent); margin-top: var(--space-2xs); }
+.early-bird-offer :focus-visible { outline-color: var(--color-accent); }
+@media (max-width: 1000px) { .rates-heading { flex-wrap: wrap; } .registration-rates-table th,.registration-rates-table td { padding: var(--space-md); } .offer-intro { align-items: flex-start; flex-direction: column; gap: var(--space-lg); } }
+@media (max-width: 640px) {
+  .registration-pricing { margin-top: var(--space-xl); }
+  .rates-heading { padding: var(--space-lg) var(--space-md); gap: var(--space-md); }
+  .rates-heading h3 { font-size: 18px; line-height: 1.5; }
+  .rates-periods { display: block; padding: var(--space-lg) var(--space-md) 0; font-size: 12px; }
+  .registration-rates-table { display: block; padding: var(--space-md); }
+  .registration-rates-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .registration-rates-table tbody { display: grid; gap: var(--space-lg); }
+  .registration-rates-table tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid var(--color-rule); border-radius: 12px; overflow: clip; }
+  .registration-rates-table th,.registration-rates-table td { display: block; padding: var(--space-sm) var(--space-xs); border: 0; }
+  .registration-rates-table th:first-child { grid-column: 1 / -1; width: 100%; padding: var(--space-md) var(--space-sm); background: var(--color-paper-2); font-size: var(--text-sm); }
+  .registration-rates-table td { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+  .registration-rates-table td + td { border-left: 1px solid var(--color-rule); }
+  .mobile-rate-label { display: block; font-size: 11px; line-height: 1.6; color: var(--color-ink-2); }
+  .registration-rates-table td strong { font-size: 16px; }
+  .rates-tax-note { padding: 0 var(--space-md) var(--space-lg); font-size: 12px; }
+  .early-bird-offer { padding: var(--space-lg); }
+  .offer-intro h3 { font-size: 34px; }
+  .offer-intro p { font-size: var(--text-sm); }
+  .offer-benefits { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .offer-benefit { padding-block: var(--space-lg); }
+  .offer-benefit > svg { margin-bottom: var(--space-md); }
+  .offer-footer { margin-top: var(--space-sm); }
+}

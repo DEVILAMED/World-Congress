@@ -23,7 +23,7 @@ npm run start
 ## Content and behavior
 
 - Change event details and scientific themes in `lib/congress.ts`.
-- Organiser-supplied congress statistics and all five registration terms are also kept in `lib/congress.ts`. The Schedule of Fees section links to COSCON for current rates and registration; no fee amounts or checkout are hosted here.
+- Organiser-supplied congress statistics and all five registration terms are kept in `lib/congress.ts`. The five registration categories, all three rate tiers and complimentary Super Early Bird benefits are in `lib/registration.ts`. The rate table shows INR amounts excluding GST, with Super Early Bird through 31 January 2027 and Early Bird through 31 July 2027. The complimentary offer has no expiry, countdown or 24-hour urgency message. Registration and payment remain on COSCON's official website.
 - Main page and interactive sections: `components/congress-site.tsx`.
 - Styles: `app/globals.css`; shared design tokens: `tokens.css`.
 - All photographs and fonts are served locally from `public/`.
