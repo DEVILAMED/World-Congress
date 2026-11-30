@@ -1,0 +1,18 @@
+{
+  "mode": "built-in image_gen",
+  "purpose": "Conceptual medical education imagery for the WCAM congress website",
+  "prompts": [
+    {
+      "key": "clinical",
+      "prompt": "Use case: photorealistic-natural. Asset type: portrait 4:5 website photograph for the Clinical Practice tab of an aesthetic medicine congress. Create a refined editorial photograph of a South Asian female dermatologist in her 40s wearing navy scrubs and blue gloves, discussing a facial anatomy model with a colleague just at the edge of the frame in a bright contemporary medical teaching room. Focus on the dermatologist's attentive expression and the unbranded teaching model on the desk, no patients. Natural window lighting, subtle navy and warm coral accents, realistic skin texture, professional medical education, quiet candid composition, shallow depth of field. Premium magazine photography, not a posed stock handshake. No text, no logos, no conference banners, no watermarks, no needles in skin, no injuries. This is a conceptual editorial image, not a photograph of real WCAM faculty or a past event."
+    },
+    {
+      "key": "innovation",
+      "prompt": "Use case: photorealistic-natural. Asset type: portrait 4:5 website photograph for the Innovation tab of an aesthetic medicine congress. Create a refined close editorial photograph of an unbranded high-frequency ultrasound device on a clean desk in a modern dermatology training clinic, with a gloved clinician's hand holding the probe next to a plain silicone training model. Monitor shows a plausible grayscale sonographic cross-section without any readable text or numbers. White surfaces, cool daylight, restrained midnight navy and warm coral details, meticulous real material textures, elegant natural editorial lighting, shallow depth of field. Emphasize clinical research technology rather than beauty products. No identifiable people, no logos, no text overlays, no watermarks, no invasive procedure, no blood. Conceptual education photograph, not a depiction of a real event or a specific commercial device."
+    },
+    {
+      "key": "workshops",
+      "prompt": "Use case: photorealistic-natural. Asset type: portrait 4:5 website photograph for the Hands-on Workshops tab of an aesthetic medicine congress. Create an intimate editorial close-up of two clinicians' blue-gloved hands working collaboratively with a realistic silicone facial anatomy teaching model on a clean white desk. One hand points to the cheek region using a blunt unbranded teaching pointer; another steadies the model. Include neatly arranged plain training tools in a stainless tray out of focus, a navy sleeve and subtle warm coral fabric detail, natural window light. Premium medical education photography, realistic hands and materials, tactile professional scene. No real patients, no injection into human skin, no blood, no wounds, no logos, no text, no watermarks. Conceptual training illustration, not a real WCAM session."
+    }
+  ]
+}

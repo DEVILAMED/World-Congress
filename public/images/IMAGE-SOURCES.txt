@@ -10,3 +10,12 @@ vivanta-exterior.jpg
 https://cdn.sanity.io/images/ocl5w36p/prod5/efd3602308b8dadd6c825d9415b3266fde445734-648x1152.jpg
 
 The photographs belong to their respective owners. Source attribution is included in the website footer.
+
+AI-generated conceptual medical education photographs
+Generated with the built-in image_gen tool on 30 November 2026.
+These do not depict real WCAM faculty, delegates or sessions.
+Public derivatives are optimized WebP files:
+- aesthetic-clinical.webp: dermatologist discussing an anatomy teaching model
+- aesthetic-innovation.webp: ultrasound technology with a silicone training model
+- aesthetic-workshops.webp: collaborative practical training on an anatomy model
+Final generation prompts: .hallmark/image-prompts.json

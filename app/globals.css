@@ -381,3 +381,28 @@ footer { background: var(--color-paper-2); }
   .registration-inner h2 { font-size: 35px; }
 }
 @media (max-width: 360px) { .fee-categories { grid-template-columns: minmax(0,1fr); } .fee-categories h3 { min-height: auto; font-size: 18px; } .fee-categories a { font-size: 13px; } }
+
+/* Generated editorial photographs complement the real venue and event archive. */
+.program-layout { grid-template-columns: minmax(0,.5fr) minmax(0,1.5fr); }
+.program-panel { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: var(--space-lg); align-items: center; }
+.program-copy > p { margin-top: var(--space-sm); font-size: var(--text-sm); }
+.program-photo { margin: 0; min-width: 0; }
+.program-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 40%; border-radius: 12px; }
+.program-photo figcaption,.workshop-photo figcaption { margin-top: var(--space-xs); color: var(--color-muted); font-size: 12px; line-height: 1.6; }
+.fees-overview { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: var(--space-xl); align-items: center; }
+.fees-overview .fees-intro { font-size: 18px; line-height: 1.85; }
+.workshop-photo { margin: 0; }
+.workshop-photo img { width: 100%; height: 300px; object-fit: cover; object-position: center 45%; border-radius: 16px; }
+@media (max-width: 1000px) {
+  .program-layout { grid-template-columns: minmax(0,1fr); gap: var(--space-lg); }
+  .program-tabs { flex-direction: row; }
+  .program-tabs button { flex: 1; gap: var(--space-sm); }
+  .fees-overview { gap: var(--space-lg); }
+}
+@media (max-width: 640px) {
+  .program-panel { grid-template-columns: minmax(0,1fr); gap: var(--space-lg); }
+  .program-photo img { aspect-ratio: 4 / 3; object-position: center 37%; }
+  .fees-overview { grid-template-columns: minmax(0,1fr); }
+  .fees-overview .fees-intro { font-size: var(--text-md); }
+  .workshop-photo img { height: 270px; }
+}
