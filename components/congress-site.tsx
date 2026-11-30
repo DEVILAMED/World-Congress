@@ -45,7 +45,7 @@ import {
 const navigation = [
   ["About", "about"],
   ["Scientific Programme", "program"],
-  ["Registration", "fees"],
+  ["Fees", "fees"],
   ["Venue", "venue"],
 ];
 const statisticIcons = [MicVocal, UsersRound, Globe2, Building2];
@@ -62,9 +62,6 @@ const feeIcons: Record<string, LucideIcon> = {
 };
 function ContentIcon({ icon: Icon, className }: { icon: LucideIcon; className?: string }) {
   return <Icon className={className} size={24} strokeWidth={1.75} aria-hidden="true" />;
-}
-function CongressBrand({ footer = false }: { footer?: boolean }) {
-  return <a href="#" className={footer ? "brand footer-brand" : "brand"} aria-label="25th World Congress of Aesthetic Medicine 2027 home"><img className="brand-logo" src="/images/25th%20WCAM.png" alt="25th World Congress of Aesthetic Medicine, 2027" width="3508" height="842" /><span className="brand-sub">Powered by COSCON</span></a>;
 }
 function Countdown() {
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -100,12 +97,6 @@ function Countdown() {
 
 export default function CongressSite() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [headerScrolled, setHeaderScrolled] = useState(false);
-  useEffect(() => {
-    const update = () => setHeaderScrolled(window.scrollY > 40);
-    update(); window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
   const [activeTrack, setActiveTrack] = useState(0);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [registrationOpen, setRegistrationOpen] = useState(false);
@@ -196,9 +187,15 @@ export default function CongressSite() {
           </a>
         </div>
       </div>
-      <header className={`site-header${headerScrolled || menuOpen ? " is-scrolled" : ""}`}>
+      <header className="site-header">
         <div className="container header-inner">
-          <CongressBrand />
+          <a href="#" className="brand" aria-label="COSCON World Congress home">
+            <span className="brand-name">
+              COSCON
+              <span className="brand-orbit" aria-hidden="true" />
+            </span>
+            <span className="brand-sub">World Congress 2027</span>
+          </a>
           <nav
             id="mobile-menu"
             className={menuOpen ? "main-nav is-open" : "main-nav"}
@@ -219,7 +216,7 @@ export default function CongressSite() {
                 register();
               }}
             >
-              Contact us
+              Registration enquiry
             </button>
           </nav>
           <button
@@ -238,14 +235,14 @@ export default function CongressSite() {
           <div
             className="hero-photo"
             data-slot="hero"
-            data-alt="The supplied Vivanta New Delhi panorama at dusk"
+            data-alt="India Gate in New Delhi"
           >
             <img
-              src="/images/vivanta-header.webp"
+              src="/images/new-delhi.jpg"
               alt=""
               fetchPriority="high"
-              width="1914"
-              height="822"
+              width="2400"
+              height="1600"
             />
           </div>
           <div className="hero-wash" />
@@ -297,7 +294,6 @@ export default function CongressSite() {
             </div>
           </div>
         </section>
-        <section className="congress-highlights" id="congress-highlights" aria-label="Congress highlights and countdown">
         <div
           className="container congress-statistics"
           aria-label="Congress at a glance"
@@ -314,7 +310,7 @@ export default function CongressSite() {
           <div className="container congress-band-inner">
             <p>
               The world comes together
-              <br />{" "}
+              <br />
               <strong>in New Delhi.</strong>
             </p>
             <Countdown />
@@ -324,37 +320,7 @@ export default function CongressSite() {
             </a>
           </div>
         </div>
-        </section>
-        <section className="experience-section" aria-labelledby="experience-title"><div className="container"><h2 id="experience-title">Your congress. Your experience.</h2>            <div className="fee-categories" tabIndex={0} role="region" aria-label="Congress experiences">
-              {feeCategories.map((category) => (
-                <div key={category.title}>
-                  <img
-                    className="fee-card-image"
-                    src={category.image}
-                    style={{ objectPosition: category.position }}
-                    alt={category.alt}
-                    width="800"
-                    height="500"
-                    loading="lazy"
-                  />
-                  <div className="fee-card-content">
-                    <div className="fee-card-heading"><ContentIcon icon={feeIcons[category.title]} /><h3>{category.title}</h3></div>
-                    <a
-                      href="#registration-rates"
-                    >
-                      View rates
-                      <MoveUpRight size={16} />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="fee-image-note">Photographs from past COSCON events. Arrangements for WCAM 2027 may differ.</p>
-</div></section>
-        <section className="section-band section-band-tint" id="about">
-          <div className="about-section container section">
-          <div className="about-feature-panel">
+        <section className="about-section container section" id="about">
           <div className="about-intro">
             <div>
               <h2>
@@ -387,7 +353,7 @@ export default function CongressSite() {
               </p>
             </div>
           </div>
-          </div>
+          <figure className="congress-archive-feature"><img src="/images/coscon-2026-community.webp" alt="Delegates at the ILAMED Alumni Meet powered by COSCON, from the official 2026 archive" width="1400" height="934" loading="lazy" /><figcaption><span>A community connected through COSCON. Photo from the official 2026 archive.</span><a href="https://www.cosconcongress.com/4th-congress-2026/" target="_blank" rel="noreferrer">View the congress archive<MoveUpRight size={16} /></a></figcaption></figure>
           <div className="about-details">
             <div>
               <span className="detail-value">25th</span>
@@ -409,7 +375,6 @@ export default function CongressSite() {
               Ideas worth sharing.
             </div>
           </div>
-                  </div>
         </section>
         <section
           className="fees-section"
@@ -443,6 +408,32 @@ export default function CongressSite() {
                 <figcaption>Practical learning from the official COSCON 2026 archive</figcaption>
               </figure>
             </div>
+            <div className="fee-categories">
+              {feeCategories.map((category) => (
+                <div key={category.title}>
+                  <img
+                    className="fee-card-image"
+                    src={category.image}
+                    style={{ objectPosition: category.position }}
+                    alt={category.alt}
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div className="fee-card-content">
+                    <div className="fee-card-heading"><ContentIcon icon={feeIcons[category.title]} /><h3>{category.title}</h3></div>
+                    <a
+                      href="#registration-rates"
+                    >
+                      View rates
+                      <MoveUpRight size={16} />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p className="fee-image-note">Photographs from past COSCON events. Arrangements for WCAM 2027 may differ.</p>
             <RegistrationPricing registrationUrl={congress.officialWebsite} />
             <div className="fees-actions">
               <div>
@@ -470,8 +461,7 @@ export default function CongressSite() {
             </a>
           </div>
         </section>
-        <section className="section-band section-band-tint" id="faculty">
-          <div className="faculty-section container section">
+        <section className="faculty-section container section" id="faculty">
           <div className="faculty-title">
             <Globe2 size={52} strokeWidth={1} />
             <h2>
@@ -493,7 +483,6 @@ export default function CongressSite() {
               <MoveUpRight size={18} />
             </button>
           </div>
-                  </div>
         </section>
         <section className="gallery-section" id="gallery">
           <div className="container section">
@@ -562,8 +551,7 @@ export default function CongressSite() {
             </div>
           </div>
         </section>
-        <section className="section-band section-band-tint" id="venue">
-          <div className="venue-section container section">
+        <section className="venue-section container section" id="venue">
           <div className="venue-photos">
             <div className="venue-image">
               <img
@@ -630,7 +618,6 @@ export default function CongressSite() {
               <MoveUpRight size={18} />
             </a>
           </div>
-                  </div>
         </section>
         <section className="program-section" id="program">
           <div className="container section">
@@ -729,11 +716,11 @@ export default function CongressSite() {
           </div>
         </section>
         <ScientificPartners />
-        <section className="section-band"
+        <section
+          className="terms-section container section"
           id="terms"
           aria-labelledby="terms-title"
         >
-          <div className="terms-section container section">
           <div className="terms-heading">
             <ShieldCheck className="terms-icon" size={34} strokeWidth={1.75} aria-hidden="true" />
             <h2 id="terms-title">
@@ -753,10 +740,8 @@ export default function CongressSite() {
               </li>
             ))}
           </ol>
-                  </div>
         </section>
-        <section className="section-band section-band-tint">
-          <div className="faq-section container">
+        <section className="faq-section container">
           <h2>Before you join us.</h2>
           <div className="faq-list">
             {[
@@ -787,7 +772,6 @@ export default function CongressSite() {
               </details>
             ))}
           </div>
-                  </div>
         </section>
         <section className="registration-section" id="registration">
           <div className="container registration-inner">
@@ -815,7 +799,10 @@ export default function CongressSite() {
       <footer>
         <div className="container footer-top">
           <div>
-            <CongressBrand footer />
+            <a className="brand footer-brand" href="#">
+              <span className="brand-name">COSCON</span>
+              <span className="brand-sub">World Congress 2027</span>
+            </a>
             <p>
               25th World Congress
               <br />
@@ -857,7 +844,11 @@ export default function CongressSite() {
             collaboration with UIME.
           </span>
           <span>
-            Header photograph and congress logo: supplied assets. Hotel photographs:{" "}
+            Delhi photograph:{" "}
+            <a href="https://unsplash.com/" target="_blank" rel="noreferrer">
+              Unsplash
+            </a>
+            . Hotel photographs:{" "}
             <a
               href="https://www.vivantahotels.com/en-in/hotels/vivanta-new-delhi/gallery"
               target="_blank"

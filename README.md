@@ -2,7 +2,7 @@
 
 A responsive Next.js App Router website for the 25th World Congress of Aesthetic Medicine, inspired by the Global Aesthetics Summit layout. Built with TypeScript, plain CSS and Lucide icons.
 
-The current design follows the IMCAS homepage's overlay navigation, left-aligned photographic hero, serif headlines and image-led congress cards. It uses the organiser-supplied World Congress logo and Vivanta panorama, with a navy, gold and white palette. Theme overrides are in `app/imcas-theme.css`; Figtree and Antic Didone fonts are served locally.
+The original navy-and-coral design has been restored, with its centered photographic hero, congress masthead, Libre Bodoni headings and Poppins body text. Design tokens are in `tokens.css`, with page styles in `app/globals.css`. Registration rates, official congress content and the ILAMED scientific partner logos are retained. Fonts and images are served locally.
 
 ## Run locally
 

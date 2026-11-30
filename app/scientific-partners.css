@@ -1,0 +1,17 @@
+/* Partner network content retained within the original navy-and-coral design. */
+.scientific-partners { background: var(--color-paper-2); }
+.scientific-partners-heading { max-width: 720px; margin-bottom: var(--space-xl); }
+.scientific-partners-heading h2 { margin-bottom: var(--space-md); }
+.scientific-partners-heading p { color: var(--color-muted); }
+.scientific-partners-heading a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; }
+.scientific-partners-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+.scientific-partners-grid li { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 24px 16px; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+.scientific-partners-grid img { width: 100%; height: 106px; object-fit: contain; }
+@media (max-width: 1100px) { .scientific-partners-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 640px) {
+  .scientific-partners-heading { margin-bottom: var(--space-lg); }
+  .scientific-partners-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-sm); }
+  .scientific-partners-grid li { padding: 20px 12px; }
+  .scientific-partners-grid img { height: 82px; }
+  .scientific-partners-grid li:last-child { grid-column: 1 / -1; width: calc((100% - 12px) / 2); justify-self: center; }
+}
