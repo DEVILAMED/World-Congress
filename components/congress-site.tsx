@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { programmeImages, feeCategories, gallery } from "@/lib/congress-images";
 import RegistrationPricing from "@/components/registration-pricing";
 import ScientificPartners from "@/components/scientific-partners";
-import SectionBackgroundVideo from "@/components/section-background-video";
 import {
   CalendarDays,
   MapPin,
@@ -355,8 +354,7 @@ export default function CongressSite() {
 </div></section>
         <section className="section-band section-band-tint" id="about">
           <div className="about-section container section">
-          <div className="about-video-panel">
-          <SectionBackgroundVideo />
+          <div className="about-feature-panel">
           <div className="about-intro">
             <div>
               <h2>
@@ -792,7 +790,6 @@ export default function CongressSite() {
                   </div>
         </section>
         <section className="registration-section" id="registration">
-          <SectionBackgroundVideo />
           <div className="container registration-inner">
             <div>
               <h2>
