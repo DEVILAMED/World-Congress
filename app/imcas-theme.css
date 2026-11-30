@@ -4,6 +4,10 @@
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-medium.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-semibold.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
 
+/* Container includes its padding: 1600px - (2 × 80px) = 1440px of content,
+   matching IMCAS's boxed content. Smaller screens use its 32px side padding. */
+:root { --gutter: 32px; }
+@media (min-width: 1024px) { :root { --gutter: 80px; } }
 body { font-size: 17px; }
 h1,h2,h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.035em; }
 h2 { font-size: clamp(2.65rem,4vw,3.8rem); line-height: 1.1; }
