@@ -457,6 +457,8 @@ footer { background: var(--color-paper-2); }
 @media (max-width: 360px) { .fee-card-heading { flex-direction: row; min-height: 3.3rem; } }
 
 /* Organiser-supplied pricing and undated Super Early Bird privileges. */
+.about-section + .fees-section { margin-top: 0; }
+.venue-section + .program-section { margin-top: var(--space-3xl); }
 .registration-pricing { margin-top: var(--space-2xl); }
 .rates-panel { border-radius: var(--radius-card); background: var(--color-paper); overflow: clip; scroll-margin-top: var(--space-3xl); }
 .rates-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); background: var(--color-field); color: var(--color-field-ink); padding: var(--space-lg); }

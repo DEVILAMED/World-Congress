@@ -375,100 +375,89 @@ export default function CongressSite() {
             </div>
           </div>
         </section>
-        <section className="program-section" id="program">
+        <section
+          className="fees-section"
+          id="fees"
+          aria-labelledby="fees-title"
+        >
           <div className="container section">
             <div className="section-top">
-              <h2>
-                The science.
-                <br />
-                The skills. The exchange.
-              </h2>
+              <h2 id="fees-title">Schedule of Fees</h2>
               <p>
-                A look at the scientific themes.
+                25th World Congress of
                 <br />
-                Detailed programme to be announced.
+                Aesthetic Medicine 2027
               </p>
             </div>
-            <div className="program-layout">
-              <div
-                className="program-tabs"
-                role="tablist"
-                aria-label="Scientific themes"
-                aria-orientation="vertical"
-              >
-                {programTracks.map((item, i) => (
-                  <button
-                    key={item.id}
-                    id={`tab-${item.id}`}
-                    role="tab"
-                    aria-selected={i === activeTrack}
-                    aria-controls="program-panel"
-                    tabIndex={i === activeTrack ? 0 : -1}
-                    onClick={() => setActiveTrack(i)}
-                    onKeyDown={(event) => {
-                      if (
-                        ["ArrowDown", "ArrowUp", "Home", "End"].includes(
-                          event.key,
-                        )
-                      ) {
-                        event.preventDefault();
-                        const next =
-                          event.key === "Home"
-                            ? 0
-                            : event.key === "End"
-                              ? programTracks.length - 1
-                              : (i +
-                                  (event.key === "ArrowDown" ? 1 : -1) +
-                                  programTracks.length) %
-                                programTracks.length;
-                        setActiveTrack(next);
-                        document
-                          .getElementById(`tab-${programTracks[next].id}`)
-                          ?.focus();
-                      }
-                    }}
-                  >
-                    <span className="program-tab-label"><ContentIcon icon={programmeIcons[item.id]} />{item.name}</span>
-                    <ChevronRight className="program-tab-chevron" size={18} aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-              <div
-                id="program-panel"
-                className="program-panel"
-                role="tabpanel"
-                aria-labelledby={`tab-${track.id}`}
-                tabIndex={0}
-              >
-                <div className="program-copy">
-                  <h3>{track.title}</h3>
-                  <p>{track.description}</p>
-                  <ul>
-                    {track.topics.map((topic) => (
-                      <li key={topic}>
-                        <Plus size={17} />
-                        {topic}
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="program-note">
-                    Themes are indicative; sessions and faculty await
-                    confirmation.
-                  </span>
-                </div>
-                <figure className="program-photo">
+            <div className="fees-overview">
+              <p className="fees-intro">
+                Explore the official registration rates for the 25th World
+                Congress of Aesthetic Medicine 2027, including conference
+                registration, specialised hands-on workshops, masterclasses, and
+                the grand Gala Dinner.
+              </p>
+              <figure className="workshop-photo">
+                <img
+                  src="/images/coscon-2026-workshop.webp"
+                  alt="A live clinical demonstration from the COSCON 2026 archive"
+                  width="1000"
+                  height="667"
+                  loading="lazy"
+                />
+                <figcaption>Practical learning from the official COSCON 2026 archive</figcaption>
+              </figure>
+            </div>
+            <div className="fee-categories">
+              {feeCategories.map((category) => (
+                <div key={category.title}>
                   <img
-                    key={track.id}
-                    src={programmeImages[track.id].src}
-                    alt={programmeImages[track.id].alt}
-                    width="1000"
-                    height="667"
+                    className="fee-card-image"
+                    src={category.image}
+                    style={{ objectPosition: category.position }}
+                    alt={category.alt}
+                    width="800"
+                    height="500"
                     loading="lazy"
                   />
-                  <figcaption>{programmeImages[track.id].caption}</figcaption>
-                </figure>
-              </div>
+                  <div className="fee-card-content">
+                    <div className="fee-card-heading"><ContentIcon icon={feeIcons[category.title]} /><h3>{category.title}</h3></div>
+                    <a
+                      href="#registration-rates"
+                    >
+                      View rates
+                      <MoveUpRight size={16} />
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
+
+            <p className="fee-image-note">Photographs from past COSCON events. Arrangements for WCAM 2027 may differ.</p>
+            <RegistrationPricing registrationUrl={congress.officialWebsite} />
+            <div className="fees-actions">
+              <div>
+                <p>
+                  View current fees and complete your registration on the
+                  official COSCON website.
+                </p>
+                <span>
+                  <ReceiptText size={17} aria-hidden="true" />
+                  All fees are quoted in INR. Applicable GST is shown at
+                  checkout.
+                </span>
+              </div>
+              <a
+                className="button"
+                href={congress.officialWebsite}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Register Now
+              </a>
+            </div>
+            <a className="text-link fees-terms-link" href="#terms">
+              Read the terms &amp; official declaration
+            </a>
           </div>
         </section>
         <section className="faculty-section container section" id="faculty">
@@ -629,89 +618,100 @@ export default function CongressSite() {
             </a>
           </div>
         </section>
-        <section
-          className="fees-section"
-          id="fees"
-          aria-labelledby="fees-title"
-        >
+        <section className="program-section" id="program">
           <div className="container section">
             <div className="section-top">
-              <h2 id="fees-title">Schedule of Fees</h2>
-              <p>
-                25th World Congress of
+              <h2>
+                The science.
                 <br />
-                Aesthetic Medicine 2027
+                The skills. The exchange.
+              </h2>
+              <p>
+                A look at the scientific themes.
+                <br />
+                Detailed programme to be announced.
               </p>
             </div>
-            <div className="fees-overview">
-              <p className="fees-intro">
-                Explore the official registration rates for the 25th World
-                Congress of Aesthetic Medicine 2027, including conference
-                registration, specialised hands-on workshops, masterclasses, and
-                the grand Gala Dinner.
-              </p>
-              <figure className="workshop-photo">
-                <img
-                  src="/images/coscon-2026-workshop.webp"
-                  alt="A live clinical demonstration from the COSCON 2026 archive"
-                  width="1000"
-                  height="667"
-                  loading="lazy"
-                />
-                <figcaption>Practical learning from the official COSCON 2026 archive</figcaption>
-              </figure>
-            </div>
-            <div className="fee-categories">
-              {feeCategories.map((category) => (
-                <div key={category.title}>
+            <div className="program-layout">
+              <div
+                className="program-tabs"
+                role="tablist"
+                aria-label="Scientific themes"
+                aria-orientation="vertical"
+              >
+                {programTracks.map((item, i) => (
+                  <button
+                    key={item.id}
+                    id={`tab-${item.id}`}
+                    role="tab"
+                    aria-selected={i === activeTrack}
+                    aria-controls="program-panel"
+                    tabIndex={i === activeTrack ? 0 : -1}
+                    onClick={() => setActiveTrack(i)}
+                    onKeyDown={(event) => {
+                      if (
+                        ["ArrowDown", "ArrowUp", "Home", "End"].includes(
+                          event.key,
+                        )
+                      ) {
+                        event.preventDefault();
+                        const next =
+                          event.key === "Home"
+                            ? 0
+                            : event.key === "End"
+                              ? programTracks.length - 1
+                              : (i +
+                                  (event.key === "ArrowDown" ? 1 : -1) +
+                                  programTracks.length) %
+                                programTracks.length;
+                        setActiveTrack(next);
+                        document
+                          .getElementById(`tab-${programTracks[next].id}`)
+                          ?.focus();
+                      }
+                    }}
+                  >
+                    <span className="program-tab-label"><ContentIcon icon={programmeIcons[item.id]} />{item.name}</span>
+                    <ChevronRight className="program-tab-chevron" size={18} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+              <div
+                id="program-panel"
+                className="program-panel"
+                role="tabpanel"
+                aria-labelledby={`tab-${track.id}`}
+                tabIndex={0}
+              >
+                <div className="program-copy">
+                  <h3>{track.title}</h3>
+                  <p>{track.description}</p>
+                  <ul>
+                    {track.topics.map((topic) => (
+                      <li key={topic}>
+                        <Plus size={17} />
+                        {topic}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="program-note">
+                    Themes are indicative; sessions and faculty await
+                    confirmation.
+                  </span>
+                </div>
+                <figure className="program-photo">
                   <img
-                    className="fee-card-image"
-                    src={category.image}
-                    style={{ objectPosition: category.position }}
-                    alt={category.alt}
-                    width="800"
-                    height="500"
+                    key={track.id}
+                    src={programmeImages[track.id].src}
+                    alt={programmeImages[track.id].alt}
+                    width="1000"
+                    height="667"
                     loading="lazy"
                   />
-                  <div className="fee-card-content">
-                    <div className="fee-card-heading"><ContentIcon icon={feeIcons[category.title]} /><h3>{category.title}</h3></div>
-                    <a
-                      href="#registration-rates"
-                    >
-                      View rates
-                      <MoveUpRight size={16} />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="fee-image-note">Photographs from past COSCON events. Arrangements for WCAM 2027 may differ.</p>
-            <RegistrationPricing registrationUrl={congress.officialWebsite} />
-            <div className="fees-actions">
-              <div>
-                <p>
-                  View current fees and complete your registration on the
-                  official COSCON website.
-                </p>
-                <span>
-                  <ReceiptText size={17} aria-hidden="true" />
-                  All fees are quoted in INR. Applicable GST is shown at
-                  checkout.
-                </span>
+                  <figcaption>{programmeImages[track.id].caption}</figcaption>
+                </figure>
               </div>
-              <a
-                className="button"
-                href={congress.officialWebsite}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Register Now
-              </a>
             </div>
-            <a className="text-link fees-terms-link" href="#terms">
-              Read the terms &amp; official declaration
-            </a>
           </div>
         </section>
         <section
