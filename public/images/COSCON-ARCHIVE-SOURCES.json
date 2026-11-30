@@ -1,0 +1,66 @@
+{
+  "retrieved": "2026-11-30",
+  "source": "https://www.cosconcongress.com/",
+  "library": "https://www.cosconcongress.com/wp-json/wp/v2/media?search=gallery&per_page=100",
+  "images": [
+    {
+      "id": 19335,
+      "file": "coscon-2026-community.webp",
+      "source": "https://www.cosconcongress.com/wp-content/uploads/2026/09/gallery-img5-congress-ISAM-2026-scaled.jpg",
+      "archive": "4th Congress 2026"
+    },
+    {
+      "id": 19345,
+      "file": "coscon-2026-masterclass.webp",
+      "source": "https://www.cosconcongress.com/wp-content/uploads/2026/09/gallery-img15-congress-ISAM-2026.jpg",
+      "archive": "4th Congress 2026"
+    },
+    {
+      "id": 19339,
+      "file": "coscon-2026-discussion.webp",
+      "source": "https://www.cosconcongress.com/wp-content/uploads/2026/09/gallery-img9-congress-ISAM-2026.jpg",
+      "archive": "4th Congress 2026"
+    },
+    {
+      "id": 19346,
+      "file": "coscon-2026-workshop.webp",
+      "source": "https://www.cosconcongress.com/wp-content/uploads/2026/09/gallery-img16-congress-ISAM-2026.jpg",
+      "archive": "4th Congress 2026"
+    },
+    {
+      "id": 19341,
+      "file": "coscon-2026-exhibition.webp",
+      "source": "https://www.cosconcongress.com/wp-content/uploads/2026/09/gallery-img11-congress-ISAM-2026.jpg",
+      "archive": "4th Congress 2026"
+    },
+    {
+      "id": 18812,
+      "file": "coscon-2025-registration.webp",
+      "source": "https://www.cosconcongress.com/wp-content/uploads/2026/01/gallery-img4-coscon-dubai-2025.jpg",
+      "archive": "3rd Congress 2025"
+    },
+    {
+      "id": 18822,
+      "file": "coscon-2025-dinner.webp",
+      "source": "https://www.cosconcongress.com/wp-content/uploads/2026/01/gallery-img12-coscon-dubai-2025.jpg",
+      "archive": "3rd Congress 2025"
+    },
+    {
+      "file": "coscon-2023-ceremony.webp",
+      "source": "https://www.cosconcongress.com/wp-content/uploads/2025/01/3.jpg",
+      "archive": "1st Congress 2023"
+    }
+  ],
+  "derivatives": [
+    {
+      "file": "coscon-2025-registration-card.webp",
+      "sourceMediaId": 18812,
+      "crop": "Bottom registration photograph from the published collage"
+    },
+    {
+      "file": "coscon-2025-dinner-card.webp",
+      "sourceMediaId": 18822,
+      "crop": "Top dining photograph from the published collage"
+    }
+  ]
+}

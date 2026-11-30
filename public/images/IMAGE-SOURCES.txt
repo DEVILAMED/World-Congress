@@ -26,3 +26,9 @@ Fee category image headers, generated with the built-in image_gen tool:
 - congress-gala.webp: conceptual gala dinner setting, not a verified Vivanta ballroom
 Hands-on Workshops reuses aesthetic-workshops.webp.
 Final prompts: .hallmark/fee-image-prompts.json
+
+Official COSCON archive refresh
+The page now uses official COSCON 2023–2026 archive photos for its introduction,
+programme, fee cards and six-photo gallery. Previously generated assets are retained
+but no longer displayed. Original media IDs and URLs for all newly selected files
+are in COSCON-ARCHIVE-SOURCES.json. Selection and captions: lib/congress-images.ts.
