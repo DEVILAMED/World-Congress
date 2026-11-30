@@ -49,7 +49,7 @@ p { line-height: 1.65; }
 .hosted-by { font-size: 13px; }
 .hosted-by strong { font-size: 18px; }
 
-.experience-section { padding-block: var(--space-2xl); background: var(--color-paper); }
+.experience-section { padding-block: var(--space-3xl); background: var(--color-paper); }
 .experience-section h2 { text-align: center; margin-inline: auto; margin-bottom: var(--space-xl); max-width: 28ch; }
 .experience-section .fee-categories { margin-top: 0; gap: var(--space-lg); }
 .experience-section .fee-categories > div { position: relative; isolation: isolate; min-height: 420px; background: var(--color-field); border-radius: 16px; }
@@ -83,14 +83,14 @@ p { line-height: 1.65; }
 .detail-value { font-family: var(--font-body); font-size: 38px; font-weight: 500; }
 .text-link { font-size: 15px; }
 .about-intro .lead { font-size: 21px; }
-.fees-section { background: var(--color-paper-2); }
+.fees-section { background: var(--color-paper); }
 .fees-overview .fees-intro { font-size: 19px; }
 .registration-pricing { margin-top: var(--space-xl); }
 .rates-panel { border-radius: 12px; }
 .rates-heading h3 { font-family: var(--font-body); }
 .early-bird-offer { border-radius: 12px; padding: var(--space-xl); }
 .offer-intro h3 { font-family: var(--font-display); font-size: clamp(2.5rem,4vw,3.5rem); }
-.faculty-section { border-radius: 16px; background: var(--color-paper-2); color: var(--color-ink); }
+.faculty-section { border-radius: 0; background: transparent; color: var(--color-ink); }
 .faculty-title > svg { color: var(--color-focus); }
 .faculty-copy > p,.faculty-copy > .lead { color: var(--color-ink-2); }
 .faculty-section .text-link { color: var(--color-ink); border-bottom-color: var(--color-rule); }
@@ -101,8 +101,8 @@ p { line-height: 1.65; }
 .gallery-controls button { border: 1px solid var(--color-rule); background: var(--color-paper); }
 .gallery-controls button:hover { background: var(--color-paper-3); }
 .gallery-pagination .selected { color: var(--color-ink); border-bottom-color: var(--color-focus); }
-.venue-section { border-radius: 16px; }
-.program-section { background: var(--color-paper-2); }
+.venue-section { border-radius: 0; background: transparent; }
+.program-section { background: var(--color-paper); }
 .program-tabs button { font-size: 16px; border-radius: 6px; }
 .program-panel { border-radius: 12px; box-shadow: none; }
 .program-panel h3 { font-size: 36px; }
@@ -129,8 +129,13 @@ footer { background: var(--color-field); color: var(--color-field-ink); }
 .footer-top a:hover { color: var(--color-accent); }
 footer :focus-visible { outline-color: var(--color-accent); }
 .footer-brand .brand-logo { width: 280px; }
-.faculty-section,.venue-section { max-width: calc(var(--container) - var(--gutter) * 2); }
-.scientific-partners { background: #fff; border-block: 1px solid var(--color-rule); }
+.section-band { background: var(--color-paper); }
+.section-band-tint { background: var(--color-section-tint); }
+.faculty-section,.venue-section { width: 100%; max-width: var(--container); margin-block: 0; padding: var(--space-3xl) var(--gutter); }
+.gallery-section .section { padding-top: var(--space-3xl); }
+.faq-section { padding-block: var(--space-3xl); }
+.scientific-partners { background: var(--color-section-tint); border-block: 0; }
+.about-details { background: var(--color-paper); }
 .scientific-partners-heading { max-width: 720px; margin-bottom: 40px; }
 .scientific-partners-heading h2 { margin-bottom: 16px; }
 .scientific-partners-heading p { color: var(--color-muted); }
@@ -186,7 +191,10 @@ footer :focus-visible { outline-color: var(--color-accent); }
   .hosted-by { flex-wrap: wrap; justify-content: flex-start; font-size: 11px; gap: var(--space-sm); }
   .hosted-by strong { font-size: 16px; }
   .calendar-link { font-size: 13px; }
-  .experience-section { padding-block: var(--space-xl); }
+  .experience-section { padding-block: var(--space-2xl); }
+  .faculty-section,.venue-section { padding: var(--space-2xl) var(--gutter); margin-block: 0; }
+  .gallery-section .section { padding-top: var(--space-2xl); }
+  .faq-section { padding-block: var(--space-2xl); }
   .experience-section h2 { font-size: 39px; margin-bottom: var(--space-lg); }
   .experience-section .fee-categories { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: var(--space-md); gap: var(--space-md); }
   .experience-section .fee-categories > div { flex: 0 0 264px; min-height: 350px; scroll-snap-align: start; }
