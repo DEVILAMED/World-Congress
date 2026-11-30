@@ -18,6 +18,19 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  MicVocal,
+  UsersRound,
+  Building2,
+  Stethoscope,
+  ScanLine,
+  Hand,
+  TicketCheck,
+  GraduationCap,
+  UtensilsCrossed,
+  ShieldCheck,
+  ReceiptText,
+  Camera,
+  type LucideIcon,
 } from "lucide-react";
 import {
   congress,
@@ -33,6 +46,21 @@ const navigation = [
   ["Fees", "fees"],
   ["Venue", "venue"],
 ];
+const statisticIcons = [MicVocal, UsersRound, Globe2, Building2];
+const programmeIcons: Record<string, LucideIcon> = {
+  clinical: Stethoscope,
+  innovation: ScanLine,
+  workshops: Hand,
+};
+const feeIcons: Record<string, LucideIcon> = {
+  "Conference Registration": TicketCheck,
+  "Hands-on Workshops": Hand,
+  Masterclasses: GraduationCap,
+  "Gala Dinner": UtensilsCrossed,
+};
+function ContentIcon({ icon: Icon, className }: { icon: LucideIcon; className?: string }) {
+  return <Icon className={className} size={24} strokeWidth={1.75} aria-hidden="true" />;
+}
 function Countdown() {
   const [remaining, setRemaining] = useState<number | null>(null);
   useEffect(() => {
@@ -268,8 +296,9 @@ export default function CongressSite() {
           className="container congress-statistics"
           aria-label="Congress at a glance"
         >
-          {congressStatistics.map((stat) => (
+          {congressStatistics.map((stat, index) => (
             <div key={stat.label}>
+              <ContentIcon icon={statisticIcons[index]} className="statistic-icon" />
               <strong>{stat.value}</strong>
               <span>{stat.label}</span>
             </div>
@@ -398,8 +427,8 @@ export default function CongressSite() {
                       }
                     }}
                   >
-                    {item.name}
-                    <MoveUpRight size={20} />
+                    <span className="program-tab-label"><ContentIcon icon={programmeIcons[item.id]} />{item.name}</span>
+                    <ChevronRight className="program-tab-chevron" size={18} aria-hidden="true" />
                   </button>
                 ))}
               </div>
@@ -644,7 +673,7 @@ export default function CongressSite() {
                     loading="lazy"
                   />
                   <div className="fee-card-content">
-                    <h3>{category.title}</h3>
+                    <div className="fee-card-heading"><ContentIcon icon={feeIcons[category.title]} /><h3>{category.title}</h3></div>
                     <a
                       href={congress.officialWebsite}
                       target="_blank"
@@ -666,6 +695,7 @@ export default function CongressSite() {
                   official COSCON website.
                 </p>
                 <span>
+                  <ReceiptText size={17} aria-hidden="true" />
                   All fees are quoted in INR. Applicable GST is shown at
                   checkout.
                 </span>
@@ -690,6 +720,7 @@ export default function CongressSite() {
           aria-labelledby="terms-title"
         >
           <div className="terms-heading">
+            <ShieldCheck className="terms-icon" size={34} strokeWidth={1.75} aria-hidden="true" />
             <h2 id="terms-title">
               Terms &amp; Conditions
               <br />
@@ -800,8 +831,8 @@ export default function CongressSite() {
               target="_blank"
               rel="noreferrer"
             >
+              <Camera size={18} aria-hidden="true" />
               Follow COSCON on Instagram
-              <MoveUpRight size={16} />
             </a>
           </div>
         </div>

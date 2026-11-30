@@ -431,3 +431,27 @@ footer { background: var(--color-paper-2); }
 .program-photo img { object-position: center; }
 @media (max-width: 900px) { .gallery-pagination { display: flex; overflow-x: auto; padding-bottom: var(--space-sm); } .gallery-pagination button { flex: 0 0 132px; white-space: nowrap; } }
 @media (max-width: 640px) { .congress-archive-feature > img { height: 290px; } .congress-archive-feature figcaption { align-items: flex-start; flex-direction: column; gap: var(--space-xs); } }
+
+/* Consistent Lucide line icons support the content hierarchy. */
+.lucide { stroke-width: 1.75; }
+.congress-statistics .statistic-icon { width: 28px; height: 28px; color: var(--color-focus); margin-bottom: var(--space-xs); }
+.program-tab-label { display: inline-flex; align-items: center; gap: var(--space-sm); min-width: 0; }
+.program-tab-label > svg { width: 22px; height: 22px; flex-shrink: 0; }
+.program-tabs button[aria-selected="true"] .program-tab-label > svg { color: var(--color-accent); }
+.program-tabs .program-tab-chevron { flex-shrink: 0; }
+.fee-card-heading { display: flex; align-items: flex-start; gap: var(--space-sm); min-height: 3.3rem; margin-bottom: var(--space-sm); }
+.fee-card-heading > svg { width: 23px; height: 23px; flex-shrink: 0; color: var(--color-focus); margin-top: var(--space-3xs); }
+.fee-card-heading h3 { min-height: 0; margin-bottom: 0; }
+.terms-icon { color: var(--color-focus); margin-bottom: var(--space-lg); }
+.fees-actions span { display: flex; align-items: flex-start; gap: var(--space-xs); }
+.fees-actions span > svg { flex-shrink: 0; margin-top: var(--space-3xs); color: var(--color-focus); }
+.footer-contact .lucide-camera { color: var(--color-focus); }
+@media (max-width: 640px) {
+  .congress-statistics .statistic-icon { width: 25px; height: 25px; }
+  .program-tabs .program-tab-label { flex-direction: column; gap: var(--space-xs); }
+  .program-tabs .program-tab-label > svg { display: block; width: 20px; height: 20px; }
+  .program-tabs button,.program-tabs button:first-child { min-height: 78px; }
+  .fee-card-heading { flex-direction: column; gap: var(--space-sm); min-height: 6.2rem; }
+  .fee-card-heading > svg { width: 22px; height: 22px; }
+}
+@media (max-width: 360px) { .fee-card-heading { flex-direction: row; min-height: 3.3rem; } }
