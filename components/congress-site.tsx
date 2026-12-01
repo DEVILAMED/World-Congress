@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { programmeImages, feeCategories, gallery } from "@/lib/congress-images";
+import InterestForm from "@/components/interest-form";
 import RegistrationPricing from "@/components/registration-pricing";
 import ScientificPartners from "@/components/scientific-partners";
+import { registrationRates } from "@/lib/registration";
 import {
   CalendarDays,
   MapPin,
@@ -17,7 +19,6 @@ import {
   Minus,
   CalendarPlus,
   Play,
-  Check,
   ChevronLeft,
   ChevronRight,
   MicVocal,
@@ -38,7 +39,6 @@ import {
   congress,
   congressStatistics,
   registrationTerms,
-  interests,
   programTracks,
 } from "@/lib/congress";
 
@@ -100,13 +100,8 @@ export default function CongressSite() {
   const [activeTrack, setActiveTrack] = useState(0);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [registrationOpen, setRegistrationOpen] = useState(false);
-  const [formError, setFormError] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [draftReady, setDraftReady] = useState(false);
-  const [draftUrl, setDraftUrl] = useState("");
   const register = () => {
-    setDraftReady(false);
-    setFormError("");
     setRegistrationOpen(true);
     dialogRef.current?.showModal();
   };
@@ -124,23 +119,6 @@ export default function CongressSite() {
   }, [registrationOpen]);
   const track = programTracks[activeTrack];
   const currentPhoto = gallery[galleryIndex];
-  function prepareEnquiry(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const name = String(form.get("name") || "").trim();
-    const email = String(form.get("email") || "").trim();
-    if (!name || !email) {
-      setFormError("Please enter your name and email address.");
-      return;
-    }
-    const subject = encodeURIComponent(`WCAM 2027: ${form.get("interest")}`);
-    const body = encodeURIComponent(
-      `Hello COSCON team,\n\nI would like information about ${form.get("interest")} for WCAM 2027.\n\nName: ${name}\nEmail: ${email}\nQualification: ${form.get("qualification")}\n\n${form.get("message") || "Please share the next steps and current registration details."}\n\nThank you.`,
-    );
-    setDraftUrl(`mailto:${congress.email}?subject=${subject}&body=${body}`);
-    setFormError("");
-    setDraftReady(true);
-  }
   function addToCalendar() {
     const event = [
       "BEGIN:VCALENDAR",
@@ -213,7 +191,7 @@ export default function CongressSite() {
                 register();
               }}
             >
-              Registration enquiry
+              Register Your Interest
             </button>
           </nav>
           <button
@@ -291,6 +269,15 @@ export default function CongressSite() {
             </div>
           </div>
         </section>
+        <section className="interest-section" id="register-interest" aria-labelledby="interest-title">
+          <div className="container">
+            <div className="interest-heading">
+              <h2 id="interest-title">Register Your Interest</h2>
+              <p>Join the global aesthetic medicine community at WCAM 2027.</p>
+            </div>
+            <InterestForm />
+          </div>
+        </section>
         <div className="congress-band">
           <div className="container congress-band-inner">
             <p>
@@ -351,7 +338,7 @@ export default function CongressSite() {
               </p>
             </div>
           </div>
-          <figure className="congress-archive-feature"><img src="/images/coscon-2026-community.webp" alt="Delegates at the ILAMED Alumni Meet powered by COSCON, from the official 2026 archive" width="1400" height="934" loading="lazy" /><figcaption><span>A community connected through COSCON. Photo from the official 2026 archive.</span><a href="https://www.cosconcongress.com/4th-congress-2026/" target="_blank" rel="noreferrer">View the congress archive<MoveUpRight size={16} /></a></figcaption></figure>
+          <figure className="congress-archive-feature"><img src="/images/congress-2024.jpg" alt="Congress participants celebrating on stage under confetti at COSCON India 2024" width="1000" height="667" loading="lazy" /><figcaption><span>A community connected through COSCON. Photo from the official 2024 archive.</span><a href="https://www.cosconcongress.com/2nd-congress-2024/" target="_blank" rel="noreferrer">View the congress archive<MoveUpRight size={16} /></a></figcaption></figure>
           <div className="about-details">
             <div>
               <span className="detail-value">25th</span>
@@ -381,58 +368,49 @@ export default function CongressSite() {
           aria-labelledby="fees-title"
         >
           <div className="container section">
-            <div className="section-top">
-              <h2 id="fees-title">Schedule of Fees</h2>
-              <p>
-                25th World Congress of
-                <br />
-                Aesthetic Medicine 2027
-              </p>
+            <div className="fees-heading">
+              <div>
+                <span className="fees-eyebrow">Registration / WCAM 2027</span>
+                <h2 id="fees-title">Schedule of Fees</h2>
+                <p className="fees-intro">
+                  Explore the official registration rates for the 25th World Congress
+                  of Aesthetic Medicine 2027, including conference registration,
+                  specialised hands-on workshops, masterclasses, and the grand Gala Dinner.
+                </p>
+              </div>
+              <a className="fees-compare-link" href="#registration-rates">
+                Compare all rates <MoveUpRight size={18} aria-hidden="true" />
+              </a>
             </div>
-            <div className="fees-overview">
-              <p className="fees-intro">
-                Explore the official registration rates for the 25th World
-                Congress of Aesthetic Medicine 2027, including conference
-                registration, specialised hands-on workshops, masterclasses, and
-                the grand Gala Dinner.
-              </p>
-              <figure className="workshop-photo">
-                <img
-                  src="/images/coscon-2026-workshop.webp"
-                  alt="A live clinical demonstration from the COSCON 2026 archive"
-                  width="1000"
-                  height="667"
-                  loading="lazy"
-                />
-                <figcaption>Practical learning from the official COSCON 2026 archive</figcaption>
-              </figure>
+            <div className="registration-experiences" aria-label="Registration categories">
+              {feeCategories.map((category) => {
+                const rate = registrationRates.find((item) => item.category ===
+                  (category.title === "Conference Registration" ? "2 Days Conference" : category.title));
+                return (
+                  <a className="registration-experience" href="#registration-rates" key={category.title}
+                    aria-label={category.title + ": view registration rates"}>
+                    <img src={category.image} style={{ objectPosition: category.position }}
+                      alt={category.alt} width="800" height="500" loading="lazy" />
+                    <span className="registration-experience-icon">
+                      <ContentIcon icon={feeIcons[category.title]} />
+                    </span>
+                    <div className="registration-experience-copy">
+                      <h3>{category.title}</h3>
+                      <div className="registration-experience-rate">
+                        <span>From<strong>{new Intl.NumberFormat("en-IN", {
+                          style: "currency", currency: "INR", maximumFractionDigits: 0,
+                        }).format(rate?.prices[0] ?? 0)}</strong></span>
+                        <span className="registration-experience-arrow"><MoveUpRight size={20} aria-hidden="true" /></span>
+                      </div>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
-            <div className="fee-categories">
-              {feeCategories.map((category) => (
-                <div key={category.title}>
-                  <img
-                    className="fee-card-image"
-                    src={category.image}
-                    style={{ objectPosition: category.position }}
-                    alt={category.alt}
-                    width="800"
-                    height="500"
-                    loading="lazy"
-                  />
-                  <div className="fee-card-content">
-                    <div className="fee-card-heading"><ContentIcon icon={feeIcons[category.title]} /><h3>{category.title}</h3></div>
-                    <a
-                      href="#registration-rates"
-                    >
-                      View rates
-                      <MoveUpRight size={16} />
-                    </a>
-                  </div>
-                </div>
-              ))}
+            <div className="fees-category-notes">
+              <p>Starting prices are Super Early Bird rates, excluding GST.</p>
+              <p>Photos from past COSCON events. WCAM 2027 arrangements may differ.</p>
             </div>
-
-            <p className="fee-image-note">Photographs from past COSCON events. Arrangements for WCAM 2027 may differ.</p>
             <RegistrationPricing registrationUrl={congress.officialWebsite} />
             <div className="fees-actions">
               <div>
@@ -760,7 +738,7 @@ export default function CongressSite() {
               ],
               [
                 "How do I register?",
-                "Select Register Now in the Schedule of Fees section to visit the official COSCON website for registration and payment. Registration is confirmed only upon successful payment. The enquiry form on this website prepares an email to the secretariat.",
+                "Select Register Now in the Schedule of Fees section to visit the official COSCON website for registration and payment. Registration is confirmed only upon successful payment. Use Register Your Interest on this website to request information from the COSCON team.",
               ],
               [
                 "Is the scientific program available?",
@@ -877,100 +855,14 @@ export default function CongressSite() {
       >
         <button
           className="dialog-close"
-          aria-label="Close registration enquiry"
+          aria-label="Close interest form"
           onClick={closeDialog}
         >
           <X />
         </button>
-        {draftReady ? (
-          <div className="enquiry-ready">
-            <Check size={38} />
-            <h2 id="registration-title">Your enquiry is ready.</h2>
-            <p>
-              Open your email app to review and send it to the COSCON
-              secretariat. Your details have not been submitted.
-            </p>
-            <a className="button" href={draftUrl}>
-              Open email enquiry
-            </a>
-            <button className="text-link" onClick={() => setDraftReady(false)}>
-              Edit your details
-            </button>
-          </div>
-        ) : (
-          <>
-            <h2 id="registration-title">Be part of WCAM 2027.</h2>
-            <p>Prepare an enquiry for the COSCON secretariat.</p>
-            <form onSubmit={prepareEnquiry}>
-              <label>
-                Full name
-                <input
-                  name="name"
-                  autoComplete="name"
-                  required
-                  maxLength={120}
-                  placeholder="Your full name"
-                />
-              </label>
-              <label>
-                Email address
-                <input
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  maxLength={180}
-                  placeholder="you@example.com"
-                />
-              </label>
-              <div className="form-row">
-                <label>
-                  Qualification
-                  <select name="qualification">
-                    <option>MBBS</option>
-                    <option>MD / MS</option>
-                    <option>MDS / BDS</option>
-                    <option>BAMS / BUMS / BHMS</option>
-                    <option>Nursing</option>
-                    <option>Other</option>
-                  </select>
-                </label>
-                <label>
-                  I am interested in
-                  <select name="interest">
-                    {interests.map((interest) => (
-                      <option key={interest}>{interest}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <label>
-                Message (optional)
-                <textarea
-                  name="message"
-                  rows={3}
-                  maxLength={1500}
-                  placeholder="Tell us how you would like to participate."
-                />
-              </label>
-              {formError && (
-                <p className="form-error" role="alert">
-                  {formError}
-                </p>
-              )}
-              <p className="form-note">
-                This prepares an email in your email app. Registration and
-                payment are handled by the official COSCON team.{" "}
-                <a href="#terms" onClick={closeDialog}>
-                  Review the terms and official declaration.
-                </a>
-              </p>
-              <button type="submit" className="button">
-                Prepare my enquiry
-              </button>
-            </form>
-          </>
-        )}
+        <h2 id="registration-title">Register Your Interest</h2>
+        <p>Tell us how you would like to join WCAM 2027.</p>
+        <InterestForm />
       </dialog>
     </>
   );

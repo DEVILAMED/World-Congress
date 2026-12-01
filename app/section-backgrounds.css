@@ -19,6 +19,11 @@
 .gallery-section .section { padding-top: var(--space-3xl); }
 .faq-section { padding-block: var(--space-3xl); }
 .about-details { background: var(--color-paper); }
+.program-panel {
+  background: var(--color-paper-2);
+  border: 1px solid #cbd5e5;
+  box-shadow: 0 8px 24px #1725400a;
+}
 @media (max-width: 640px) {
   .faculty-section,.venue-section { padding: var(--space-2xl) var(--gutter); margin-block: 0; }
   .gallery-section .section { padding-top: var(--space-2xl); }

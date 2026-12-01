@@ -26,10 +26,10 @@ export const feeCategories = [
 ];
 
 export const gallery = [
-  { image: "coscon-2026-community.webp", title: "From the COSCON 2026 archive", label: "2026 community", description: "Delegates together at the ILAMED alumni meet, powered by COSCON.", alt: "Delegates posing in front of the ILAMED Alumni Meet banner, powered by COSCON", source: "https://www.cosconcongress.com/4th-congress-2026/" },
-  { image: "coscon-2026-workshop.webp", title: "Learning together in 2026", label: "2026 workshops", description: "A practical demonstration from the official COSCON archive.", alt: "Delegates observing a clinical teaching demonstration from the 2026 COSCON archive", source: "https://www.cosconcongress.com/4th-congress-2026/" },
   { image: "congress-2025.jpg", title: "COSCON Dubai 2025", label: "Dubai 2025", description: "A global community, on one stage.", alt: "COSCON Dubai 2025 participants receiving certificates on stage", source: "https://www.cosconcongress.com/3rd-congress-2025/" },
   { image: "congress-2024.jpg", title: "COSCON 2024", label: "Congress 2024", description: "Conversations that continue beyond the congress.", alt: "Participants gathered at COSCON 2024", source: "https://www.cosconcongress.com/2nd-congress-2024/" },
   { image: "coscon-2023-ceremony.webp", title: "First Congress 2023", label: "Congress 2023", description: "A ceremony from the first congress, as featured in COSCON's gallery.", alt: "Congress participants lighting a ceremonial lamp on stage at the first congress in 2023", source: "https://www.cosconcongress.com/1st-congress-2023/" },
   { image: "congress-2023.jpg", title: "Pre-congress 2023", label: "Pre-congress", description: "Where shared learning begins.", alt: "Participants at the COSCON pre-congress event in 2023", source: "https://www.cosconcongress.com/pre-congress-2023/" },
+  { image: "coscon-2026-workshop.webp", title: "Learning together in 2026", label: "2026 workshops", description: "A practical demonstration from the official COSCON archive.", alt: "Delegates observing a clinical teaching demonstration from the 2026 COSCON archive", source: "https://www.cosconcongress.com/4th-congress-2026/" },
+  { image: "coscon-2026-community.webp", title: "From the COSCON 2026 archive", label: "2026 community", description: "Delegates together at the ILAMED alumni meet, powered by COSCON.", alt: "Delegates posing in front of the ILAMED Alumni Meet banner, powered by COSCON", source: "https://www.cosconcongress.com/4th-congress-2026/" },
 ];

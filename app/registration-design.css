@@ -1,0 +1,37 @@
+.fees-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 36px; }
+.fees-heading > div { max-width: 780px; }
+.fees-eyebrow { display: block; margin-bottom: 12px; color: var(--color-focus); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.fees-heading h2 { margin-bottom: 20px; }
+.fees-heading .fees-intro { max-width: 70ch; font-size: 16px; line-height: 1.8; color: var(--color-ink-2); }
+.fees-compare-link { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; padding-bottom: 8px; border-bottom: 1px solid var(--color-focus); font-size: 14px; color: var(--color-ink); }
+.fees-compare-link:hover { color: var(--color-focus); }
+.registration-experiences { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+.registration-experience { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-width: 0; min-height: 340px; overflow: hidden; border-radius: 16px; background: var(--color-field); color: var(--color-field-ink); }
+.registration-experience > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease-out); }
+.registration-experience::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg,#12203914 5%,#12203947 30%,#122039e8 70%,#122039 100%); }
+.registration-experience:hover > img { transform: scale(1.04); }
+.registration-experience:focus-visible { outline-offset: 5px; }
+.registration-experience-icon { position: absolute; top: 20px; left: 20px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--color-accent); color: var(--color-accent-ink); }
+.registration-experience-copy { padding: 24px; width: 100%; }
+.registration-experience-copy h3 { min-height: 2.7em; margin-bottom: 20px; font-family: var(--font-body); font-size: 19px; font-weight: 500; letter-spacing: -.025em; line-height: 1.35; }
+.registration-experience-rate { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid var(--color-hero-rule); }
+.registration-experience-rate > span:first-child { color: var(--color-field-muted); font-size: 12px; }
+.registration-experience-rate strong { display: block; margin-top: 2px; color: var(--color-field-ink); font-size: 28px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.registration-experience-arrow { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--color-hero-rule); border-radius: 50%; color: var(--color-accent); transition: background-color var(--dur-micro); }
+.registration-experience:hover .registration-experience-arrow { background: var(--color-accent); color: var(--color-accent-ink); }
+.fees-category-notes { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; color: var(--color-muted); font-size: 11px; line-height: 1.7; }
+.fees-section .registration-pricing { margin-top: 40px; }
+@media (max-width: 1100px) {
+  .fees-heading { align-items: flex-start; flex-direction: column; gap: 24px; }
+  .registration-experiences { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .registration-experience { min-height: 320px; }
+}
+@media (max-width: 640px) {
+  .fees-heading { margin-bottom: 28px; }
+  .fees-heading .fees-intro { font-size: 15px; }
+  .registration-experiences { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .registration-experience { min-height: 280px; }
+  .registration-experience-copy h3 { min-height: 0; margin-bottom: 16px; font-size: 20px; }
+  .registration-experience-copy { padding: 22px; }
+  .registration-experience-icon { top: 18px; left: 22px; }
+}
