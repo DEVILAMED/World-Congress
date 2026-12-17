@@ -7,7 +7,7 @@ export const registrationTiers = [
 ];
 
 export const registrationRates = [
-  { category: "2 Days Conference", prices: [8500, 12500, 15000] },
+  { category: "2 Days Conference", prices: [9700, 12500, 15000] },
   { category: "Hands-on Workshops", prices: [5000, 7500, 10000] },
   { category: "Masterclasses", prices: [4000, 5500, 7000] },
   { category: "Exhibitions", prices: [2500, 2500, 2500] },
